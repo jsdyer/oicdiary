@@ -1,7 +1,8 @@
 """Build a bounded issue index from the Canada Gazette's two official RSS feeds."""
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from email.utils import parsedate_to_datetime
+import gzip
 import json
 from pathlib import Path
 import re
@@ -17,7 +18,8 @@ INDEX_LIMIT = 4
 
 def read(url):
     with urlopen(Request(url, headers={'User-Agent':'Mozilla/5.0 (compatible; CoolCode Gazette reader)'}), timeout=35) as response:
-        return response.read()
+        body = response.read()
+        return gzip.decompress(body) if body.startswith(b"\x1f\x8b") else body
 
 def issues(part, xml):
     result = {}
@@ -51,6 +53,19 @@ def contents(issue, markup):
         raise ValueError('No recognizable contents in '+issue['url'])
     return rows
 
+def comment_deadline(markup):
+    """Use the calendar date set by the official consultation form when present."""
+    doc = html.fromstring(markup)
+    dates = set(doc.xpath('//input[@id="closedateOrcs" or @name="closedateOrcs"]/@value'))
+    dates.discard('')
+    if not dates:
+        return None
+    if len(dates) != 1:
+        raise ValueError('Conflicting consultation dates')
+    value = dates.pop()
+    return date.fromisoformat(value).isoformat()
+
+
 def collect():
     rows = []
     for part in (1,2):
@@ -59,6 +74,12 @@ def collect():
         with ThreadPoolExecutor(max_workers=2) as pool:
             for issue, body in zip(detailed,pool.map(read,[i['url'] for i in detailed])):
                 issue['contents'] = contents(issue,body)
+        proposals = [r for i in detailed for r in i['contents'] if r['kind']=='Proposed regulation']
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            for item, body in zip(proposals,pool.map(read,[i['url'] for i in proposals])):
+                deadline = comment_deadline(body)
+                if deadline:
+                    item['comment_deadline'] = deadline
         rows.extend(selected)
     snapshot = dict(checked=datetime.now(timezone.utc).date().isoformat(),issues=rows)
     path = ROOT/'data/gazette.json'
