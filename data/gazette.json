@@ -41,7 +41,8 @@
         {
           "title": "Regulations Amending Certain Regulations Made Under the Customs Act",
           "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-28/html/reg1-eng.html",
-          "kind": "Proposed regulation"
+          "kind": "Proposed regulation",
+          "comment_deadline": "2026-12-28"
         },
         {
           "title": "Notice with respect to reporting of greenhouse gases (GHGs) for 2027 and 2028",
@@ -107,17 +108,20 @@
         {
           "title": "Rules Amending Certain Rules Made Under the Tax Court of Canada Act",
           "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-14/html/reg1-eng.html",
-          "kind": "Proposed regulation"
+          "kind": "Proposed regulation",
+          "comment_deadline": "2027-01-13"
         },
         {
           "title": "Rules Amending the Bankruptcy and Insolvency General Rules (Public Post-Secondary Educational Institutions)",
           "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-14/html/reg2-eng.html",
-          "kind": "Proposed regulation"
+          "kind": "Proposed regulation",
+          "comment_deadline": "2026-12-14"
         },
         {
           "title": "Regulations Amending the Companies’ Creditors Arrangement Regulations (Public Post-Secondary Educational Institutions)",
           "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-14/html/reg3-eng.html",
-          "kind": "Proposed regulation"
+          "kind": "Proposed regulation",
+          "comment_deadline": "2026-12-14"
         }
       ]
     },
@@ -156,7 +160,8 @@
         {
           "title": "Regulations Amending the Financial Consumer Protection Framework Regulations (Investment Account Transfers)",
           "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-07/html/reg1-eng.html",
-          "kind": "Proposed regulation"
+          "kind": "Proposed regulation",
+          "comment_deadline": "2026-12-07"
         }
       ]
     },

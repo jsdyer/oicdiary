@@ -56,7 +56,7 @@ def contents(issue, markup):
 def comment_deadline(markup):
     """Use the calendar date set by the official consultation form when present."""
     doc = html.fromstring(markup)
-    dates = set(doc.xpath('//input[@id="closedateOrcs" or @name="closedateOrcs"]/@value'))
+    dates = set(doc.xpath('//input[@id="commentclosedateOrcs" or @name="commentclosedateOrcs"]/@value'))
     dates.discard('')
     if not dates:
         return None

@@ -13,4 +13,4 @@ class GazetteTest(unittest.TestCase):
 
     def test_only_explicit_consultation_date_counts(self):
         self.assertIsNone(comment_deadline('<p>In force on 2026-12-02.</p>'))
-        self.assertEqual(comment_deadline('<input name="closedateOrcs" value="2027-01-15">'),'2027-01-15')
+        self.assertEqual(comment_deadline('<input name="commentclosedateOrcs" value="2027-01-15">'),'2027-01-15')
