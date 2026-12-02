@@ -1,7 +1,7 @@
 {
   "id": "oicdiary",
   "title": "Order in Council Diary",
-  "description": "Read the cabinet decisions hiding in plain sight. Search orders, appointments, departments and enabling statutes, then follow what changed.",
+  "description": "Search Canadian cabinet orders and explore Canada Gazette proposals, notices and published regulations by issue and part.",
   "category": "explorers",
   "tags": [
     "oicdiary",
@@ -16,7 +16,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "A dated index of current-year Orders in Council, with a weekly capture and change feed.",
+    "detail": "The weekly collection preserves current-year Orders in Council and indexes recent issues from the two official Gazette feeds.",
     "cadence": "Weekly"
   }
 }

@@ -6,6 +6,7 @@ Open https://coolcode.ca/oicdiary/
 
 <!-- coolcode:guide -->
 Search a department, statute or subject and open the original order. The weekly diary identifies newly observed and changed entries. Approval date is separate from the date the order first appeared in our archive.
+Gazette Watch indexes the latest issues in each official RSS feed and selected tables of contents. Publication, consultation and effective dates have different meanings.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -51,3 +52,5 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+The scheduled run also executes `python3 scripts/gazette.py`. The bounded Part I/II feed index keeps twelve issues per part and indexes the tables of contents for four regular issues in each. The source-linked consultation example carries its own explicit date.
