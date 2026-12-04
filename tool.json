@@ -1,13 +1,16 @@
 {
   "id": "oicdiary",
   "title": "Order in Council Diary",
-  "description": "Search Canadian cabinet orders and explore Canada Gazette proposals, notices and published regulations by issue and part.",
+  "description": "Browse Canadian Orders in Council by topic, approval date, department or legal authority. Read real cabinet decisions and open the original orders.",
   "category": "explorers",
   "tags": [
-    "oicdiary",
-    "explorers",
-    "public data",
-    "history"
+    "cabinet",
+    "Orders in Council",
+    "appointments",
+    "Canada Gazette",
+    "regulations",
+    "Privy Council",
+    "public data"
   ],
   "icon": "history",
   "url": "/oicdiary/",
@@ -16,7 +19,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "The weekly collection preserves current-year Orders in Council and indexes recent issues from the two official Gazette feeds.",
+    "detail": "Weekly Privy Council Office captures cover public orders approved in the collection year. A separate Canada Gazette index covers recent issues.",
     "cadence": "Weekly"
   }
 }

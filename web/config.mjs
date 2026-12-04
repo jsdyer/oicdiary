@@ -1,31 +1,9 @@
 export default {
-  "title": "Order in Council Diary",
-  "intro": "Read the cabinet decisions hiding in plain sight. Search orders, appointments, departments and enabling statutes, then follow what changed.",
-  "eyebrow": "FEDERAL CABINET / ORDERS IN COUNCIL",
-  "accent": "#795638",
-  "tint": "#f1e9df",
   "method": [
-    "The official searchable database covers 1990 onward. This initial index collects orders approved in the current calendar year through collection day. Its coverage is explicit; the wider official archive remains linked.",
-    "Extraction uses the database’s ordinary public search form and paginated results with a session cookie. It does not use an undocumented private endpoint or bypass access controls.",
-    "The weekly snapshot diary and RSS feed show additions, changed entries and absences from the selected source results. A newly observed order may have an earlier approval date. First capture establishes a baseline.",
-    "Some orders are not published because of statutory restrictions. This index reflects the public source and cannot establish the full set of cabinet decisions."
-  ],
-  "id": "oicdiary",
-  "explorer-title": "Follow the record.",
-  "cadence": "Weekly automated collection. Source dates and capture dates are shown separately.",
-  "facets": [
-    {
-      "key": "department",
-      "label": "Department"
-    },
-    {
-      "key": "statute",
-      "label": "Enabling statute"
-    },
-    {
-      "key": "year",
-      "label": "Approval year"
-    }
+    "The Privy Council Office publishes searchable Orders in Council from 1990 onward. Each weekly collection here covers the year of that capture through its stated cutoff. Some orders are withheld under statutory restrictions.",
+    "The summary comes from the source index. Check the official document for precise wording and dates. Approval, publication and entry into force can fall on different days.",
+    "The weekly diary compares consecutive captures. An addition may have an earlier approval date. A disappearance means the order fell out of the selected results, which can happen when the collection year changes.",
+    "The six worked examples use the November 30, 2026 capture. Choose Latest capture to return to current coverage."
   ],
   "columns": [
     {
@@ -46,7 +24,7 @@ export default {
     },
     {
       "key": "statute",
-      "label": "Enabling statute"
+      "label": "Legal authority"
     }
   ],
   "related": [

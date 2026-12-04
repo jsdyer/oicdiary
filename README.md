@@ -1,17 +1,19 @@
 # Order in Council Diary
 
-Read the cabinet decisions hiding in plain sight. Search orders, appointments, departments and enabling statutes, then follow what changed.
+Explore public Canadian Orders in Council by subject, approval date, department or legal authority. [Six worked examples](https://coolcode.ca/oicdiary/examples/) pair plain-language notes with official documents.
 
 Open https://coolcode.ca/oicdiary/
 
 <!-- coolcode:guide -->
-Search a department, statute or subject and open the original order. The weekly diary identifies newly observed and changed entries. Approval date is separate from the date the order first appeared in our archive.
-Gazette Watch indexes the latest issues in each official RSS feed and selected tables of contents. Publication, consultation and effective dates have different meanings.
+Open the Yukon cold wave example. The January event and the November approval have different dates. Choose the same legal authority to browse other emergencies. For a second route, open the railway repeal in the worked examples, then choose the same approval date to find the replacement rules.
+Topic shortcuts show counts within the selected capture. Choose a bar to narrow the list, or open a title for its summary, documents and a link to that order. The separate Gazette finder covers recent issues and selected tables of contents.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
 
-The official searchable database covers 1990 onward. This initial index collects orders approved in the current calendar year through collection day. Its coverage is explicit; the wider official archive remains linked.
+The official searchable database covers 1990 onward. Each capture covers orders approved in the year of collection through the displayed cutoff. Switching captures resets the filters. The six worked examples open a fixed November 30, 2026 capture to keep the links useful across annual rollovers.
+
+Search matches every word as a case-insensitive substring in indexed fields, including metadata and URLs. Topic shortcuts use the same matching and can include incidental mentions. Search excludes the full text of linked documents. The department codes and legal authority labels come from the source. One label can name several statutes. Approval alone cannot establish when an order took effect or whether authorized funds were paid.
 
 Extraction uses the database’s ordinary public search form and paginated results with a session cookie. It does not use an undocumented private endpoint or bypass access controls.
 
@@ -39,7 +41,7 @@ python3 scripts/build.py
 
 ## Privacy
 
-Search and filters are local to the browser; no upstream request is made by filtering. Public data collection runs in GitHub Actions. The shared CoolCode counter records aggregate page opens, without searches or filter values. The explorer and collector run without Cloudflare changes. To enable shared visit counts and private issue reports, add `oicdiary` to the existing `coolcode-visitor-api` Worker’s `toolList` and deploy it, if not already registered. See the [batch setup notes](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tier1-tools.md).
+Search and filters run locally. The address fragment includes the selection, including search words, and can remain in browser history or be shared by copying the URL. Selecting another capture loads that saved file. Opening a source follows its external link. Public data collection runs in GitHub Actions. The shared CoolCode counter records aggregate page opens, without searches or filter values. The explorer and collector run without Cloudflare changes. To enable shared visit counts and private issue reports, add `oicdiary` to the existing `coolcode-visitor-api` Worker’s `toolList` and deploy it, if not already registered. See the [batch setup notes](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tier1-tools.md).
 
 ## Software and attribution
 

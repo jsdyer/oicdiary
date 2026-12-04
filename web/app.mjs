@@ -1,42 +1,248 @@
 import config from './config.mjs';
-import {filterRows,counts,csv,textValue,format} from './shared.mjs';
-import {analyse,present} from './model.mjs';
-const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
-const link=(label,url)=>{const a=el('a',label);if(/^https:\/\//.test(url)||/^\.\//.test(url))a.href=url;return a;};
-let current,data,history=[],visible=[],page=0,loadVersion=0;const size=40;const state={q:'',facets:{},min:'',max:'',days:'30'};
-document.documentElement.style.setProperty('--accent',config.accent);document.documentElement.style.setProperty('--tint',config.tint);
-for(const k of ['eyebrow','intro','explorer-title','method-title','cadence'])if(config[k])$(k).textContent=config[k];
-for(const p of config.method)$('explanation').append(el('p',p));
-for(const r of config.related)$('related').append(link(r.label,r.url));
-function setOptions(select,values,first){select.replaceChildren();if(first)select.append(new Option(first,''));for(const v of values)select.append(new Option(textValue(v),textValue(v)));}
-function makeControls(){
- $('facets').replaceChildren();for(const f of config.facets){const label=el('label',f.label),select=el('select');select.id='filter-'+f.key;setOptions(select,[...new Set(data.records.flatMap(r=>Array.isArray(r[f.key])?r[f.key]:[r[f.key]??'']))].filter(v=>v!=='').sort((a,b)=>String(a).localeCompare(String(b))),'All '+f.label.toLowerCase());select.value=state.facets[f.key]||'';select.addEventListener('change',()=>{state.facets[f.key]=select.value;page=0;render();});label.append(select);$('facets').append(label);}
+import {csv} from './shared.mjs';
+import {analyse, enrich, fields, selectRows, topics} from './model.mjs';
+
+const $ = id => document.getElementById(id);
+function el(tag,text,cls) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
 }
-for(const x of config.controls||[]){const label=el('label',x.label),input=el(x.options?'select':'input');input.id='control-'+x.key;if(x.options){for(const o of x.options)input.append(new Option(o.label,o.value));}else{input.type=x.type||'number';input.min='0';input.placeholder=x.placeholder||'No limit';}input.value=x.default??'';state[x.key]=input.value;input.addEventListener('input',async()=>{state[x.key]=input.value;page=0;if(x.key==='province'||x.key==='version'){state.facets={...(config.defaults||{})};await reloadSelection();}else render();});label.append(input);$('extra-controls').append(label);}
-function panel(spec){const section=el('section',undefined,'panel');section.append(el('h3',spec.title));if(spec.note)section.append(el('p',spec.note));const items=spec.items||[];
- if(spec.type==='heatmap'){const wrap=el('div',undefined,'heat-scroll'),grid=el('div',undefined,'heatmap');grid.append(el('span',''));for(let h=0;h<24;h++)grid.append(el('span',String(h),'axis'));for(let d=0;d<7;d++){grid.append(el('span',['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][d],'axis'));for(let h=0;h<24;h++){const item=items.find(x=>x.weekday===d&&x.hour===h);const cell=el('div',item?.value==null?'·':Math.round(item.value),'heatcell');cell.style.background=item?.value==null?'#e9eef0':`hsl(188 50% ${Math.max(30,95-Math.min(item.value,90)*.65)}%)`;cell.style.color=item?.value>50?'white':'#142b35';cell.title=item?.detail||'No usable reports';grid.append(cell);}}wrap.append(grid);section.append(wrap);
- }else if(spec.type==='line'){
- const points=items.filter(x=>Number.isFinite(x.value));if(points.length){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 700 180');svg.setAttribute('role','img');svg.setAttribute('aria-label',spec.title);svg.setAttribute('class','spark');let lo=Math.min(...points.map(p=>p.value)),hi=Math.max(...points.map(p=>p.value));if(lo===hi)hi=lo+1;const poly=document.createElementNS(ns,'polyline');poly.setAttribute('points',points.map((p,i)=>`${20+i/Math.max(1,points.length-1)*660},${145-(p.value-lo)/(hi-lo)*125}`).join(' '));poly.setAttribute('fill','none');poly.setAttribute('stroke',config.accent);poly.setAttribute('stroke-width','2');svg.append(poly);section.append(svg,el('p',`${points[0].label} to ${points.at(-1).label} · range ${format(lo)}–${format(hi)} ${spec.unit||''}`));const detail=el('details');detail.append(el('summary','Read chart values'));const list=el('ul');for(const p of points)list.append(el('li',`${p.label}: ${format(p.value)} ${spec.unit||''}`));detail.append(list);section.append(detail);}
- }else {const top=items.slice(0,12),max=Math.max(...top.map(x=>x.value),1);for(const p of top){const row=el('div',undefined,'bar'),name=el('span',p.label,'bar-label');name.title=p.label;const track=el('div',undefined,'bar-track'),fill=el('div',undefined,'bar-fill');fill.style.width=Math.max(0,p.value/max*100)+'%';track.append(fill);row.append(name,track,el('span',format(p.value)+(spec.unit||''),'bar-value'));section.append(row);}if(!top.length)section.append(el('p','No comparable records in this selection.'));}
- return section;
+function link(label,href,cls) {
+  const a = el('a',label,cls);
+  a.href = href;
+  return a;
 }
-function detail(r){$('detail').hidden=false;$('detail').replaceChildren(el('h3',textValue(r[config.columns[0].key])));const dl=el('dl');for(const [k,v] of Object.entries(r)){if(k.startsWith('_')||v===null)continue;dl.append(el('dt',config.labels?.[k]||k.replaceAll('_',' ')));const dd=el('dd');if(k.includes('url')||k==='source'){dd.append(link('Open original source',String(v)));}else dd.textContent=typeof v==='object'&&!Array.isArray(v)?JSON.stringify(v,null,2):Array.isArray(v)&&typeof v[0]==='object'?JSON.stringify(v,null,2):textValue(v);dl.append(dd);}$('detail').append(dl);if(config.id==='contractpatterns'&&r.group_key){const linked=data.records.filter(x=>x.group_key===r.group_key).sort((a,b)=>(a.reporting_quarter||a.date).localeCompare(b.reporting_quarter||b.date));$('detail').append(el('h3','Potentially related disclosures'),el('p',r.link_status+' · reporting quarter does not necessarily date amendment approval.'));const table=el('table'),head=el('tr');for(const t of ['Reference','Type','Reporting quarter','Original value','Incremental amendment','Reported total'])head.append(el('th',t));table.append(head);for(const x of linked){const tr=el('tr');for(const k of ['reference','kind','reporting_quarter','original_value','amendment_value','reported_contract_value'])tr.append(el('td',textValue(x[k])));table.append(tr);}const wrap=el('div',undefined,'table-wrap');wrap.append(table);$('detail').append(wrap);}$('detail').scrollIntoView({behavior:'smooth',block:'nearest'});}
-function render(){
- const filtered=filterRows(data.records,state);visible=present?present(filtered,state,data):filtered;const output=analyse(filtered,state,data);$('metrics').replaceChildren(...output.metrics.map(m=>{const a=el('article',undefined,'metric');a.append(el('span',m.label),el('strong',format(m.value)),el('small',m.note||''));return a;}));$('analysis').replaceChildren(...output.panels.map(panel));
- $('results').textContent=`${visible.length.toLocaleString()} displayed records · ${filtered.length.toLocaleString()} source records in this selection`;$('head').replaceChildren();const tr=el('tr');for(const c of config.columns)tr.append(el('th',c.label));$('head').append(tr);$('rows').replaceChildren();page=Math.max(0,Math.min(page,Math.ceil(visible.length/size)-1));for(const r of visible.slice(page*size,(page+1)*size)){const row=el('tr');config.columns.forEach((c,i)=>{const td=el('td');if(i===0){const b=el('button',textValue(r[c.key]));b.addEventListener('click',()=>detail(r));td.append(b);}else td.textContent=c.money&&Number.isFinite(r[c.key])?'$'+format(r[c.key],2):c.percent&&Number.isFinite(r[c.key])?format(r[c.key],2)+'%':textValue(r[c.key]);row.append(td);});$('rows').append(row);}
- $('empty').hidden=Boolean(visible.length);$('previous').disabled=page===0;$('next').disabled=(page+1)*size>=visible.length;$('page').textContent=`Page ${page+1} of ${Math.max(1,Math.ceil(visible.length/size))}`;$('export').disabled=!visible.length;
+const number = n => n.toLocaleString('en-CA');
+const labels = {department:'Department code',statute:'Legal authority',month:'Approval month',date:'Approval date'};
+const size = 25;
+let latest, captures, data, records, visible=[], params, revision=0, active='';
+const hash = p => '#' + new URLSearchParams(p).toString();
+const capture = () => ({at: data.captured_at});
+function change(patch,base=params) {
+  const p = new URLSearchParams(base);
+  p.delete('order');
+  p.delete('page');
+  for (const [key,value] of Object.entries(patch)) value ? p.set(key,value) : p.delete(key);
+  return hash(p);
 }
-async function loadJSON(path){const response=await fetch(path);if(!response.ok)throw new Error('Saved data unavailable');if(path.endsWith('.gz')){const stream=response.body.pipeThrough(new DecompressionStream('gzip'));return JSON.parse(await new Response(stream).text());}return response.json();}
-async function expand(raw){
- const result={...raw,records:[...raw.records]};
- if(raw.source_shards){const shard=raw.source_shards.find(s=>s.province===state.province&&s.version===state.version);if(!shard)throw new Error('Province/version shard unavailable');result.records=await loadJSON('./'+shard.file);result.loaded_shard=shard;}
- if(raw.baseline_file){const baseline=await loadJSON(raw.baseline_file);result.records=[...baseline.records,...result.records];result.baseline=baseline;if(raw.observations_file){const observations=await loadJSON(raw.observations_file);result.records.push(...observations.filter(r=>(r.first_seen||r.reported_at)<=raw.captured_at).map(r=>({...r,series:'Collected reports'})));}}
- return result;
+function move(id) {
+  $(id).focus({preventScroll:true});
+  $(id).scrollIntoView({block:'start'});
 }
-async function reloadSelection(){const version=++loadVersion;$('export').disabled=true;$('status').textContent='Loading selected saved dataset…';try{const raw=$('snapshot').value==='current'?current:await loadJSON('./'+$('snapshot').value);const expanded=await expand(raw);if(version!==loadVersion)return;data=expanded;makeControls();metadata();render();}catch(e){if(version===loadVersion)$('status').textContent='That saved selection could not be loaded. Try a different snapshot or province.';console.error(e);}}
-function metadata(){
- $('status').textContent=`Sources checked ${data.checked_at?.replace('T',' ').slice(0,16)||data.captured_at?.slice(0,10)} UTC · snapshot ${data.captured_at?.slice(0,10)}`;$('coverage').textContent=data.coverage;$('notices').replaceChildren(...(data.warnings||[]).map(w=>el('p',w)));$('sources').replaceChildren(...data.sources.map(s=>{const li=el('li');li.append(link(s.label||new URL(s.url).hostname,s.url));if(s.updated)li.append(el('small',' · source dated '+s.updated));return li;}));$('changes').replaceChildren();const c=data.changes;if(c){$('changes').append(el('h3',c.initial?'Baseline established':`${c.added} added · ${c.changed} changed · ${c.removed} absent from this capture`));if(!c.initial&&c.examples.length){const list=el('ul',undefined,'changes-list');for(const e of c.examples){const r=e.after||e.before;list.append(el('li',`${e.kind}: ${r.name||r.title||r.domain||r.institution||r.id}`));}$('changes').append(list);}}
+function orderLink(r,base=params) {
+  const p = new URLSearchParams(base);
+  p.set('at',data.captured_at);
+  p.set('order',r.order);
+  return hash(p);
 }
-$('query').addEventListener('input',()=>{state.q=$('query').value;page=0;render();});$('previous').addEventListener('click',()=>{page--;render();});$('next').addEventListener('click',()=>{page++;render();});$('snapshot').addEventListener('change',async()=>{state.facets={...(config.defaults||{})};page=0;await reloadSelection();});
-$('export').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([csv(visible,config.columns)],{type:'text/csv;charset=utf-8'}));const a=link('CSV',u);a.href=u;a.download=config.id+'-filtered.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
-try{[current,history]=await Promise.all([loadJSON('./data/current.json'),loadJSON('./data/history.json')]);data=await expand(current);$('archive-count').textContent=history.length+' capture'+(history.length===1?'':'s');$('archive-date').textContent='Archive began '+history[0].captured_at.slice(0,10);for(const h of [...history].reverse()){const o=el('option',`${h.captured_at.replace('T',' ').slice(0,16)} UTC · ${h.count.toLocaleString()} records`);o.value=h.file;$('snapshot').append(o);}for(const h of [...history].reverse().slice(0,16)){const li=el('li');li.append(el('strong',h.captured_at.slice(0,10)),el('span',h.initial?'First captured baseline':`${h.added} added · ${h.changed} changed · ${h.removed} removed`),el('small',`${h.count.toLocaleString()} records`),link('Download capture','./'+h.file));$('history').append(li);}state.facets={...(config.defaults||{})};makeControls();metadata();render();}catch(e){$('status').textContent='The saved dataset could not be loaded. Try reloading or open the repository archive.';console.error(e);}
+async function read(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw Error('Capture unavailable');
+  if (!path.endsWith('.gz')) return response.json();
+  const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).json();
+}
+function diary() {
+  $('archive-count').textContent = number(latest.records.length)+' orders';
+  $('archive-date').textContent = 'Collected '+latest.captured_at.slice(0,10)+' · approvals in '+latest.records[0].year;
+  for (const h of [...captures].reverse()) {
+    $('snapshot').append(new Option(h.captured_at.slice(0,16).replace('T',' ')+' UTC · '+number(h.count),h.captured_at));
+    const li = el('li');
+    li.append(link(h.captured_at.slice(0,10)+' · Browse orders',hash({at:h.captured_at,browse:'1'})),
+      el('span',h.initial?'First capture':h.added+' added · '+h.changed+' changed · '+h.removed+' absent'),
+      el('small',number(h.count)+' orders'),link('Download capture','./'+h.file));
+    $('history').append(li);
+  }
+  for (const r of config.related) $('related').append(link(r.label,r.url));
+  for (const text of config.method) $('explanation').append(el('p',text));
+  for (const key of fields) {
+    const label=el('label',labels[key]), select=el('select');
+    select.id='filter-'+key;
+    select.onchange=()=>{location.hash=change({[key]:select.value});};
+    label.append(select);
+    $('facets').append(label);
+  }
+}
+function setup() {
+  records=enrich(data.records);
+  $('coverage').textContent=number(records.length)+' public orders · '+data.coverage;
+  $('status').textContent='Source checked '+(data.checked_at||data.captured_at).slice(0,16).replace('T',' ')+' UTC';
+  $('notices').replaceChildren(...(data.warnings||[]).map(w=>el('p',w)));
+  $('sources').replaceChildren(...data.sources.map(s=>{
+    const li=el('li'); li.append(link(s.label,s.url)); return li;
+  }));
+  for (const key of fields) {
+    const values=[...new Set(records.map(r=>r[key]).filter(Boolean))].sort();
+    if (['month','date'].includes(key)) values.reverse();
+    $('filter-'+key).replaceChildren(new Option('All',''),...values.map(v=>new Option(v,v)));
+  }
+  $('topics').replaceChildren();
+  for (const [id,title,words] of topics) {
+    const n=selectRows(records,new URLSearchParams({topic:id})).length;
+    if (!n) continue;
+    const a=link(title+' · '+number(n),change({topic:id},capture()));
+    a.title='Matches '+words+' in the selected capture';
+    $('topics').append(a);
+  }
+  const c=data.changes;
+  $('changes').replaceChildren();
+  if (c && !c.initial && c.examples?.length) {
+    $('changes').append(el('h3','Examples from the selected capture comparison'));
+    const list=el('ul',null,'changes-list');
+    for (const e of c.examples) {
+      const r=e.after||e.before, li=el('li',e.kind+' · ');
+      li.append(e.after ? link(r.title,orderLink(r,capture())) : link(r.title,r.source_url));
+      list.append(li);
+    }
+    $('changes').append(list);
+  }
+}
+function chart({title,key,items}) {
+  const panel=el('section',null,'panel');
+  panel.append(el('h3',title+(items.length>12?' · top 12':'')));
+  const max=Math.max(1,...items.map(i=>i.value));
+  for (const {label,value} of items.slice(0,12)) {
+    const a=link('',change({[key]:label}),'bar');
+    const track=el('span',null,'bar-track'), fill=el('span',null,'bar-fill');
+    fill.style.width=(100*value/max)+'%';
+    track.append(fill);
+    a.append(el('span',label,'bar-label'),track,el('span',number(value),'bar-value'));
+    panel.append(a);
+  }
+  return panel;
+}
+function detail(r) {
+  const out=$('detail');
+  out.replaceChildren();
+  out.hidden=!params.has('order');
+  if (out.hidden) return;
+  const back=new URLSearchParams(params);
+  back.delete('order');
+  back.set('browse','1');
+  out.append(link('← Return to results',hash(back)));
+  if (!r) {
+    out.append(el('p','That order is unavailable in this selection. Clear filters or choose another capture.'));
+    return;
+  }
+  out.append(el('p','P.C. '+r.order+' · Approved '+r.date,'eyebrow'),el('h2',r.title),el('p',r.summary));
+  const docs=[...new Set([r.source_url,...(r.attachments||[])].filter(Boolean))];
+  const links=el('div',null,'links');
+  docs.forEach((url,i)=>links.append(link(i?'Attachment '+(i+1):'Read the official record ↗',url)));
+  links.append(link('Link to this order',orderLink(r,capture())));
+  out.append(links);
+  const dl=el('dl');
+  for (const [key,label] of Object.entries({...labels,registration:'Registration',bill:'Bill',chapter:'Chapter',chapter_year:'Chapter year'})) {
+    if (!r[key] || r[key]==='N/A' || ['month','date'].includes(key)) continue;
+    dl.append(el('dt',label),el('dd',r[key]));
+  }
+  out.append(dl,el('h3','Explore the same capture'),el('p','These links start a fresh selection. A shared date or department alone does not establish a connection.'));
+  const related=el('div',null,'links');
+  for (const key of ['date','department','statute']) {
+    if (!r[key]) continue;
+    const n=records.filter(x=>x[key]===r[key]).length;
+    related.append(link('Same '+labels[key].toLowerCase()+' · '+n,change({[key]:r[key]},capture())));
+  }
+  out.append(related);
+}
+function render() {
+  $('snapshot').value=params.get('at')||'';
+  if ($('query').value!==(params.get('q')||'')) $('query').value=params.get('q')||'';
+  for (const key of fields) $('filter-'+key).value=params.get(key)||'';
+  visible=selectRows(records,params);
+  const total=Math.max(1,Math.ceil(visible.length/size));
+  const page=Math.max(1,Math.min(total,parseInt(params.get('page'),10)||1));
+  const first=(page-1)*size;
+  const topic=topics.find(([id])=>id===params.get('topic'));
+  const filters=[topic?'Contains “'+topic[2]+'”':'',params.get('q'),...fields.map(k=>params.get(k))].filter(Boolean);
+  $('results').textContent=number(visible.length)+' of '+number(records.length)+' orders · '+data.captured_at.slice(0,10)+' capture'+(filters.length?' · '+filters.join(' · '):' · All subjects');
+  $('clear').href=change({browse:'1'},new URLSearchParams(params.has('at')?capture():{}));
+  const {panels}=analyse(visible);
+  $('breakdown').querySelector('summary').textContent='Compare '+panels[0].items.length+' departments, '+panels[1].items.length+' approval months and '+panels[2].items.length+' authority labels';
+  $('analysis').replaceChildren(...panels.map(chart));
+  $('breakdown').hidden=!visible.length;
+  $('rows').replaceChildren();
+  for (const r of visible.slice(first,first+size)) {
+    const row=el('tr'),cell=el('td');
+    cell.append(link(r.title,orderLink(r),'order-link'),el('small',r.summary,'preview'));
+    row.append(cell);
+    for (const key of ['order','date','department','statute']) {
+      const td=el('td'); td.dataset.label=labels[key]||'Order';
+      td.append(fields.includes(key)&&r[key]?link(r[key],change({[key]:r[key]})):r[key]||'—');
+      row.append(td);
+    }
+    $('rows').append(row);
+  }
+  $('empty').hidden=!!visible.length;
+  $('previous').disabled=page===1;
+  $('next').disabled=page===total;
+  $('previous').onclick=()=>location.hash=change({page:String(page-1)});
+  $('next').onclick=()=>location.hash=change({page:String(page+1)});
+  $('page').textContent='Page '+page+' of '+total;
+  $('export').disabled=!visible.length;
+  detail(visible.find(r=>r.order===params.get('order')));
+}
+async function route(scroll=true) {
+  const version=++revision;
+  const next=new URLSearchParams(location.hash.slice(1));
+  const at=next.get('at');
+  const entry=captures.find(h=>h.captured_at===at);
+  try {
+    if (at && !entry) throw Error('Unknown capture');
+    const key=at||latest.captured_at;
+    if (active!==key) {
+      $('status').textContent='Loading saved orders…';
+      $('export').disabled=true;
+      const raw=key===latest.captured_at?latest:await read('./'+entry.file);
+      if (version!==revision) return;
+      data=raw;
+      setup();
+      active=key;
+    } else $('status').textContent='Source checked '+(data.checked_at||data.captured_at).slice(0,16).replace('T',' ')+' UTC';
+    $('error').hidden=true;
+    $('explorer').hidden=false;
+    params=next;
+    render();
+    if (scroll && location.hash.includes('=')) move(params.has('order')?'detail':'selection');
+  } catch (e) {
+    if (version!==revision) return;
+    $('explorer').hidden=true;
+    $('error').hidden=false;
+    $('status').textContent='This selection could not load.';
+    move('error');
+    console.error(e);
+  }
+}
+// In-page jumps should keep the shareable selection in the address.
+for (const a of document.querySelectorAll('a[href="#explorer"], a[href="#method"], a[href="#history-title"]')) {
+  a.onclick=e=>{
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const id=a.hash.slice(1);
+    $(id).tabIndex=-1;
+    move(id);
+  };
+}
+$('snapshot').onchange=()=>location.hash=hash({at:$('snapshot').value,browse:'1'});
+$('query').oninput=()=>{
+  if (!params) return;
+  history.replaceState(null,'',change({q:$('query').value}));
+  route(false);
+};
+$('export').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([csv(visible,[...config.columns,{key:'summary',label:'Summary'},{key:'source_url',label:'Official record'}])],{type:'text/csv;charset=utf-8'}));
+  const a=link('CSV',url);
+  a.download='oicdiary-filtered.csv';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+try {
+  [latest,captures]=await Promise.all([read('./data/current.json'),read('./data/history.json')]);
+  diary();
+  window.addEventListener('hashchange',()=>{ if (!location.hash || location.hash.includes('=')) route(); });
+  await route();
+} catch (e) {
+  $('status').textContent='The saved index could not load. Reload or open the official database.';
+  console.error(e);
+}
