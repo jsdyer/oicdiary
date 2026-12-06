@@ -56,3 +56,11 @@ This is an interim mitigation, not a scheduling guarantee: GitHub does not docum
 <!-- /schedule-reliability -->
 
 The scheduled run also executes `python3 scripts/gazette.py`. The bounded Part I/II feed index keeps twelve issues per part and indexes the tables of contents for four regular issues in each. The source-linked consultation example carries its own explicit date.
+
+### Navigation on subpages
+
+Keep the CoolCode tool home link and search on independently opened records
+and guides. Pages without the shared layout use `/assets/tool-finder.js` alone,
+which adds no visit counter. After editing a template, run
+`python3 scripts/build.py` and publish through the existing main branch
+workflow. Check a nested page on CoolCode after deployment.
