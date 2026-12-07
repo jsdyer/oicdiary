@@ -1,6 +1,34 @@
 {
-  "checked": "2026-12-02",
+  "checked": "2026-12-07",
   "issues": [
+    {
+      "part": 1,
+      "date": "2026-12-05",
+      "title": "Canada Gazette - Part I, December 5, 2026, volume 160, number 49",
+      "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-05/html/index-eng.html",
+      "contents": [
+        {
+          "title": "Commissions",
+          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-05/html/commis-eng.html",
+          "kind": "Notice or issue section"
+        },
+        {
+          "title": "Government notices",
+          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-05/html/notice-avis-eng.html",
+          "kind": "Notice or issue section"
+        },
+        {
+          "title": "Miscellaneous notices",
+          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-05/html/misc-divers-eng.html",
+          "kind": "Notice or issue section"
+        },
+        {
+          "title": "Parliament",
+          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-05/html/parliament-parlement-eng.html",
+          "kind": "Notice or issue section"
+        }
+      ]
+    },
     {
       "part": 1,
       "date": "2026-11-30",
@@ -135,35 +163,7 @@
       "part": 1,
       "date": "2026-11-07",
       "title": "Canada Gazette - Part I, November 7, 2026, volume 160, number 45",
-      "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-07/html/index-eng.html",
-      "contents": [
-        {
-          "title": "Commissions",
-          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-07/html/commis-eng.html",
-          "kind": "Notice or issue section"
-        },
-        {
-          "title": "Government notices",
-          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-07/html/notice-avis-eng.html",
-          "kind": "Notice or issue section"
-        },
-        {
-          "title": "Miscellaneous notices",
-          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-07/html/misc-divers-eng.html",
-          "kind": "Notice or issue section"
-        },
-        {
-          "title": "Parliament",
-          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-07/html/parliament-parlement-eng.html",
-          "kind": "Notice or issue section"
-        },
-        {
-          "title": "Regulations Amending the Financial Consumer Protection Framework Regulations (Investment Account Transfers)",
-          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-07/html/reg1-eng.html",
-          "kind": "Proposed regulation",
-          "comment_deadline": "2026-12-07"
-        }
-      ]
+      "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-07/html/index-eng.html"
     },
     {
       "part": 1,
@@ -196,10 +196,118 @@
       "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-10-10/html/index-eng.html"
     },
     {
-      "part": 1,
-      "date": "2026-10-03",
-      "title": "Canada Gazette - Part I, October 3, 2026, volume 160, number 40",
-      "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-10-03/html/index-eng.html"
+      "part": 2,
+      "date": "2026-12-07",
+      "title": "Canada Gazette - Part II, December 7, 2026, volume 160, Extra number 2",
+      "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-07-x2/html/sor-dor242-eng.html"
+    },
+    {
+      "part": 2,
+      "date": "2026-12-02",
+      "title": "Canada Gazette - Part II, December 2, 2026, volume 160, number 24",
+      "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/index-eng.html",
+      "contents": [
+        {
+          "title": "C.N.R. Company Exemption Order (Miscellaneous Program) — Regulations Repealing the An Act for the Substantive Equality of Canada’s Official Languages",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors245-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Canada Deposit Insurance Corporation Deposit Insurance Information By-law — By-law Amending the Canada Deposit Insurance Corporation Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors252-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Canadian Egg Marketing Agency Quota Regulations, 1986 — Regulations Amending the Farm Products Agencies Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors236-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Canadian Turkey Marketing Quota Regulations, 1990 — Regulations Amending the Farm Products Agencies Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors248-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Certain Canned Vegetable Goods Surtax Order — Order Amending the Customs Tariff",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors238-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Certain Canned Vegetable Goods Surtax Refund Order Customs Tariff",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors239-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Domestic Substances List — Order 2026-87-14-01 Amending the Canadian Environmental Protection Act, 1999",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors246-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Domestic Substances List — Order 2026-112-14-01 Amending the Canadian Environmental Protection Act, 1999",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors247-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Employment Equity Regulations — Regulations Amending the Employment Equity Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors241-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Employment Insurance (Fishing) Regulations — Regulations Amending the Employment Insurance Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors251-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Employment Insurance Regulations — Regulations Amending the Employment Insurance Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors250-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Firearms Licences Regulations — Regulations Amending the Firearms Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors253-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "General Import Permit No. 100 — Eligible Agriculture Goods — Order Amending Export and Import Permits Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors237-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Import Control List (2026-4) — Order Amending the Export and Import Permits Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors240-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "List of Entities — Regulations Amending the Regulations Establishing a Criminal Code",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors249-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Order Fixing December 13, 2026 as the Day on Which Division 12 of Part 5 of the Fall Economic Statement Implementation Act, 2023 Comes into Force Fall Economic Statement Implementation Act, 2023",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/si-tr75-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Order Fixing June 3, 2027 as the Day on Which Certain Provisions of An Act to amend certain Acts and to make certain consequential amendments (firearms) Come into Force An Act to amend certain Acts and to make certain consequential amendments (firearms)",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/si-tr76-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Order Fixing the Day on Which this Order Is Made as the Day on Which Section 41 of the Build Canada Homes Act Comes into Force Build Canada Homes Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/si-tr74-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Restraint Systems and Booster Seats for Motor Vehicles Regulations — Regulations Amending the Canada Consumer Product Safety Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors243-eng.html",
+          "kind": "Published instrument"
+        },
+        {
+          "title": "Weights and Measures Act — Order Amending Schedule IV to the Weights and Measures Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors244-eng.html",
+          "kind": "Published instrument"
+        }
+      ]
     },
     {
       "part": 2,
@@ -474,94 +582,7 @@
       "part": 2,
       "date": "2026-10-07",
       "title": "Canada Gazette - Part II, October 7, 2026, volume 160, number 20",
-      "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/index-eng.html",
-      "contents": [
-        {
-          "title": "Annual Report of the Canadian Nuclear Safety Commission and the Annual Report of the Canada Energy Regulator Board of Directors Be Discontinued — Order in Council Directing that the Financial Administration Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/si-tr55-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Assessments Done Under Subsection 23(1) of the Species at Risk Act (Basking Shark Atlantic Population and 14 Other Wildlife Species) — Order Acknowledging Receipt of the Species at Risk Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/si-tr52-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Assessments Done Under Subsection 23(1) of the Species at Risk Act (Canada Warbler and Six Other Wildlife Species) — Order Acknowledging Receipt of the Species at Risk Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/si-tr50-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Atlantic Fishery Regulations, 1985 — Regulations Amending the Fisheries Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/sor-dors199-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Bedford Sherrard Remission Order Financial Administration Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/si-tr51-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Canadian Chicken Marketing Quota Regulations — Regulations Amending the Farm Products Agencies Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/sor-dors193-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Canadian Hatching Egg Producers Quota Regulations — Regulations Amending the Farm Products Agencies Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/sor-dors194-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Canadian Hatching Egg Producers Quota Regulations — Regulations Amending the Farm Products Agencies Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/sor-dors196-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Employment Insurance Regulations (Pilot Project No. 25) — Regulations Amending the Employment Insurance Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/sor-dors203-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "High Risk Child Sex Offender Database Regulations High Risk Child Sex Offender Database Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/sor-dors202-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Nuclear Liability and Compensation Act and the Nuclear Liability and Compensation Regulations — Regulations Amending the Nuclear Liability and Compensation Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/sor-dors198-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Order Fixing November 1, 2026 as the Day on Which Certain Provisions of the Contraventions Act Come into Force Contraventions Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/si-tr54-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Order Fixing the Day on Which This Order Is Made as the Day on Which Sections 9 to 15 of the Canada Early Learning and Child Care Act Come into Force Canada Early Learning and Child Care Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/si-tr53-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Special Economic Measures (Iran) Regulations — Regulations Amending the Special Economic Measures Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/sor-dors195-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Species at Risk Act (Canada Warbler and Six Other Wildlife Species) — Order Amending Schedule 1 to the Species at Risk Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/sor-dors201-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Treasury Board Secretariat to Shared Services Canada the Control and Supervision of the Financial Management Transformation Sector and he Enterprise Resource Planning Solutions Division — Order Transferring from the Public Service Rearrangement and Transfer of Duties Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/si-tr57-eng.html",
-          "kind": "Published instrument"
-        },
-        {
-          "title": "Wildlife Area Regulations and the Environmental Violations Administrative Monetary Penalties Regulations — Regulations Amending the Canada Wildlife Act Financial Administration Act Environmental Violations Administrative Monetary Penalties Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/sor-dors200-eng.html",
-          "kind": "Published instrument"
-        }
-      ]
+      "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/index-eng.html"
     },
     {
       "part": 2,
@@ -598,18 +619,6 @@
       "date": "2026-07-29",
       "title": "Canada Gazette - Part II, July 29, 2026, volume 160, number 15",
       "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-07-29/html/index-eng.html"
-    },
-    {
-      "part": 2,
-      "date": "2026-07-15",
-      "title": "Canada Gazette - Part II, July 15, 2026, volume 160, number 14",
-      "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-07-15/html/index-eng.html"
-    },
-    {
-      "part": 2,
-      "date": "2026-07-01",
-      "title": "Canada Gazette - Part II, July 1, 2026, volume 160, number 13",
-      "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-07-01/html/index-eng.html"
     }
   ]
 }
