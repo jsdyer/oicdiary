@@ -1,6 +1,45 @@
 {
-  "checked": "2026-12-07",
+  "checked": "2026-12-14",
   "issues": [
+    {
+      "part": 1,
+      "date": "2026-12-12",
+      "title": "Canada Gazette - Part I, December 12, 2026, volume 160, number 50",
+      "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-12/html/index-eng.html",
+      "contents": [
+        {
+          "title": "Commissions",
+          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-12/html/commis-eng.html",
+          "kind": "Notice or issue section"
+        },
+        {
+          "title": "Government notices",
+          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-12/html/notice-avis-eng.html",
+          "kind": "Notice or issue section"
+        },
+        {
+          "title": "Miscellaneous notices",
+          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-12/html/misc-divers-eng.html",
+          "kind": "Notice or issue section"
+        },
+        {
+          "title": "Order Amending Schedule 1 to the Building Canada Act",
+          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-12/html/order-decret-eng.html",
+          "kind": "Notice or issue section"
+        },
+        {
+          "title": "Parliament",
+          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-12/html/parliament-parlement-eng.html",
+          "kind": "Notice or issue section"
+        },
+        {
+          "title": "By-law Amending the Canada Deposit Insurance Corporation Differential Premiums By-law",
+          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-12-12/html/reg1-eng.html",
+          "kind": "Proposed regulation",
+          "comment_deadline": "2027-01-11"
+        }
+      ]
+    },
     {
       "part": 1,
       "date": "2026-12-05",
@@ -111,47 +150,7 @@
       "part": 1,
       "date": "2026-11-14",
       "title": "Canada Gazette - Part I, November 14, 2026, volume 160, number 46",
-      "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-14/html/index-eng.html",
-      "contents": [
-        {
-          "title": "Commissions",
-          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-14/html/commis-eng.html",
-          "kind": "Notice or issue section"
-        },
-        {
-          "title": "Government notices",
-          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-14/html/notice-avis-eng.html",
-          "kind": "Notice or issue section"
-        },
-        {
-          "title": "Order Amending Schedule 1 to the Building Canada Act",
-          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-14/html/order-decret-eng.html",
-          "kind": "Notice or issue section"
-        },
-        {
-          "title": "Parliament",
-          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-14/html/parliament-parlement-eng.html",
-          "kind": "Notice or issue section"
-        },
-        {
-          "title": "Rules Amending Certain Rules Made Under the Tax Court of Canada Act",
-          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-14/html/reg1-eng.html",
-          "kind": "Proposed regulation",
-          "comment_deadline": "2027-01-13"
-        },
-        {
-          "title": "Rules Amending the Bankruptcy and Insolvency General Rules (Public Post-Secondary Educational Institutions)",
-          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-14/html/reg2-eng.html",
-          "kind": "Proposed regulation",
-          "comment_deadline": "2026-12-14"
-        },
-        {
-          "title": "Regulations Amending the Companies’ Creditors Arrangement Regulations (Public Post-Secondary Educational Institutions)",
-          "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-14/html/reg3-eng.html",
-          "kind": "Proposed regulation",
-          "comment_deadline": "2026-12-14"
-        }
-      ]
+      "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-14/html/index-eng.html"
     },
     {
       "part": 1,
@@ -188,12 +187,6 @@
       "date": "2026-10-17",
       "title": "Canada Gazette - Part I, October 17, 2026, volume 160, number 42",
       "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-10-17/html/index-eng.html"
-    },
-    {
-      "part": 1,
-      "date": "2026-10-10",
-      "title": "Canada Gazette - Part I, October 10, 2026, volume 160, number 41",
-      "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-10-10/html/index-eng.html"
     },
     {
       "part": 2,
