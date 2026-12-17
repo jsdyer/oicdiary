@@ -1,0 +1,24 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Canadian cabinet decisions by calendar week · Order in Council Diary</title>
+<meta name="description" content="Compare public Orders in Council approved in the same seven days across years. Choose dates, departments and legal authorities, then open each original decision.">
+<link rel="canonical" href="https://coolcode.ca/oicdiary/calendar/">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="week.css"><script type="module" src="week.mjs"></script>
+</head><body><header><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a>
+<nav><a href="../">Order in Council Diary</a><a href="../gazette/">Canada Gazette</a></nav></header>
+<main><p class="eyebrow">Canada / federal cabinet</p><h1>What did cabinet approve this week?</h1>
+<p>Pick a start date to compare the same seven days in each year. Select a year to read the decisions and open the signed orders.</p>
+<form id="filters" hidden>
+<label>Month<select id="month"></select></label><label>Start day<select id="day"></select></label>
+<label>Department code<select id="dept"></select></label>
+<label>Legal authority<select id="act"></select></label>
+<label class="query">Find words or an order number<input id="query" type="search" placeholder="Try remission, Yukon or a name"></label>
+<div><button type="button" id="today">This week</button> <button type="reset">Clear filters</button></div>
+</form>
+<p id="status" role="status">Opening approval dates…</p>
+<div id="years" aria-label="Decisions by year"></div>
+<div id="results"></div>
+<details open><summary>Which decisions are included?</summary><p id="coverage"></p>
+<p>These are the public orders returned by the Privy Council Office. Publication can lag and some decisions are withheld. A zero means no matching approvals were found in the dates covered. We count each P.C. number once and use its approval date. Publication and effective dates can differ.</p>
+<p>Choose a date in late December and the comparison ends on December 31. February 29 is available in leap years. Department codes and authorities follow the index and can change over time. An order with multiple departments appears under each applicable code.</p>
+<a href="https://orders-in-council.canada.ca/">Search the original index</a> · <a href="https://github.com/jsdyer/oicdiary">Code and sources</a></details>
+<footer>By Jeffrey Dyer · No account or tracking. Filters appear in the link you share.</footer></main></body></html>

@@ -45,6 +45,21 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   page.locator('#detail').wait_for()
   assert '2026-0631' in page.locator('#detail').inner_text()
   assert not errors,errors
+  for width in (320,1280):
+   page.set_viewport_size({'width':width,'height':860})
+   page.goto(f'http://127.0.0.1:{server.server_address[1]}/calendar/?start=09-24&q=Jasper&year=2024')
+   page.locator('#results article').first.wait_for(timeout=9000)
+   assert '2024-1068' in page.inner_text('#results')
+   page.select_option('#dept','TB')
+   assert 'pc-number=2024-1068' in page.locator('#results a').first.get_attribute('href')
+   page.reload()
+   page.wait_for_selector('#years button')
+   assert page.input_value('#dept')=='TB'
+   page.select_option('#month','02')
+   page.select_option('#day','29')
+   assert 'No February 29' in page.inner_text('#years')
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   assert not errors,errors
   browser.close()
  server.shutdown()
 print('Desktop/mobile flows and CSV passed')

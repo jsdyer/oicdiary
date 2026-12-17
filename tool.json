@@ -1,7 +1,7 @@
 {
   "id": "oicdiary",
   "title": "Order in Council Diary",
-  "description": "Browse Canadian Orders in Council by topic, approval date, department or legal authority. Read real cabinet decisions and open the original orders.",
+  "description": "Compare the same week of Canadian cabinet decisions across years. Find Orders in Council by approval date, department or law and read the official text.",
   "category": "explorers",
   "tags": [
     "cabinet",
@@ -10,7 +10,9 @@
     "Canada Gazette",
     "regulations",
     "Privy Council",
-    "public data"
+    "public data",
+    "cabinet calendar",
+    "Privy Council Office"
   ],
   "icon": "history",
   "url": "/oicdiary/",
@@ -19,7 +21,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Weekly Privy Council Office captures cover public orders approved in the collection year. A separate Canada Gazette index covers recent issues.",
+    "detail": "Weekly public Orders in Council for the collection year, a 2024–25 calendar backfill and a separate Canada Gazette index.",
     "cadence": "Weekly"
   }
 }

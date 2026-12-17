@@ -64,3 +64,9 @@ and guides. Pages without the shared layout use `/assets/tool-finder.js` alone,
 which adds no visit counter. After editing a template, run
 `python3 scripts/build.py` and publish through the existing main branch
 workflow. Check a nested page on CoolCode after deployment.
+
+### Expand the same-week calendar
+
+The [calendar](https://coolcode.ca/oicdiary/calendar/?start=09-24&year=2024&q=Jasper) uses the weekly current file plus a separate, reviewed set of public Privy Council Office results for 2024 and 2025. These historical orders never enter the weekly added/removed ledger. Dates refer to approval. The changing publication backlog, withheld decisions and modifications to the index can all affect totals. No missing P.C. number is evidence of an unrecorded approval. A February 29 comparison skips other years and a December window stops at year end.
+
+Use the existing collector requirements and run `python3 scripts/calendar_data.py` to re-query each completed quarter. Alternatively pass a directory of raw quarter lists saved by `collect.period`, named for each starting date (e.g. `2024-01-01.json`). Review the quarterly totals and any changes to existing links, IDs and summaries against the public database before revising QUARTERS. Add a finished year only after the weekly file has rolled into the next year. Rebuild, run tests and commit the dated file and validator together. The build checks record counts, a canonical digest, quarter assignment, P.C. number, URL and uniqueness. Do not use the current capture to fill dates beyond its cutoff.

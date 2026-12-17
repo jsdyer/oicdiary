@@ -3,6 +3,8 @@ from common import validate
 from xml.sax.saxutils import escape
 
 def assemble(root,stage):
+    from calendar_data import validate as validate_calendar
+    validate_calendar(json.loads((root/"data/calendar.json").read_text()))
     current=validate(json.loads((root/'data/current.json').read_text()))
     history=json.loads((root/'data/history.json').read_text())
     if not history:raise ValueError('Missing archive provenance')
