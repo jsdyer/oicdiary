@@ -1,6 +1,6 @@
 import config from './config.mjs';
 import {csv} from './shared.mjs';
-import {analyse, enrich, fields, selectRows, topics} from './model.mjs';
+import {analyse, enrich, fields, selectRows, topics, approvalMonths} from './model.mjs?v=diary';
 
 const $ = id => document.getElementById(id);
 function el(tag,text,cls) {
@@ -60,7 +60,12 @@ function diary() {
   for (const key of fields) {
     const label=el('label',labels[key]), select=el('select');
     select.id='filter-'+key;
-    select.onchange=()=>{location.hash=change({[key]:select.value});};
+    select.onchange=()=>{
+      const patch = {[key]:select.value};
+      if (select.value && key === 'month' && !params.get('date')?.startsWith(select.value)) patch.date='';
+      if (select.value && key === 'date' && params.has('month')) patch.month=select.value.slice(0,7);
+      location.hash = change(patch);
+    };
     label.append(select);
     $('facets').append(label);
   }
@@ -113,6 +118,28 @@ function chart({title,key,items}) {
   }
   return panel;
 }
+const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function leaves() {
+  const book = approvalMonths(records, params, data.coverage);
+  $('months').hidden = !book;
+  if (!book) return;
+  $('period').textContent = book.year + ' approvals by month';
+  $('cutoff').textContent = 'Through ' + book.end;
+  const selected = params.get('month');
+  $('leaves').replaceChildren(...book.months.map(({key,count},i) => {
+    const isActive = key === selected;
+    const patch = {month: isActive ? '' : key, date:'', browse:'1', ...capture()};
+    const tab = count || isActive ? link('',change(patch)) : el('span');
+    const note = count === null ? 'Outside coverage' : number(count) + (count === 1 ? ' order' : ' orders');
+    const label = monthNames[i] + ' · ' + note + (isActive ? ' · Clear date filters' : '');
+    tab.title = label;
+    tab.setAttribute('aria-label', label);
+    tab.dataset.month = key;
+    if (isActive) tab.setAttribute('aria-current','true');
+    tab.append(el('span',monthNames[i].slice(0,3)),el('strong',count === null ? '—' : number(count)));
+    return tab;
+  }));
+}
 function detail(r) {
   const out=$('detail');
   out.replaceChildren();
@@ -121,7 +148,24 @@ function detail(r) {
   const back=new URLSearchParams(params);
   back.delete('order');
   back.set('browse','1');
-  out.append(link('← Return to results',hash(back)));
+  const index = visible.indexOf(r);
+  if (index >= 0) back.set('page',String(1 + Math.floor(index / size)));
+  const toolbar = el('div',null,'reader');
+  toolbar.append(link('← Return to results',hash(back)));
+  if (index >= 0) {
+    const step = (label,target,id) => {
+      const item = visible[target];
+      const p = new URLSearchParams(params);
+      p.set('page',String(1 + Math.floor(target / size)));
+      const button = item ? link(label,orderLink(item,p)) : el('span',label);
+      button.id = id;
+      if (item) button.title = item.title;
+      return button;
+    };
+    toolbar.append(step('← Previous',index-1,'prior-order'),
+      el('strong',number(index+1)+' of '+number(visible.length)),step('Next →',index+1,'next-order'));
+  }
+  out.append(toolbar);
   if (!r) {
     out.append(el('p','That order is unavailable in this selection. Clear filters or choose another capture.'));
     return;
@@ -144,6 +188,8 @@ function detail(r) {
     const n=records.filter(x=>x[key]===r[key]).length;
     related.append(link('Same '+labels[key].toLowerCase()+' · '+n,change({[key]:r[key]},capture())));
   }
+  const week = new URLSearchParams({start:r.date.slice(5),year:r.date.slice(0,4)});
+  related.append(link('Compare the week starting ' + r.date + ' across years','./calendar/?'+week,'week-link'));
   out.append(related);
 }
 function render() {
@@ -151,6 +197,10 @@ function render() {
   if ($('query').value!==(params.get('q')||'')) $('query').value=params.get('q')||'';
   for (const key of fields) $('filter-'+key).value=params.get(key)||'';
   visible=selectRows(records,params);
+  leaves();
+  $('query').disabled = false;
+  $('show-orders').disabled = false;
+  $('show-orders').textContent = 'View ' + number(visible.length) + (visible.length === 1 ? ' order ↓' : ' orders ↓');
   const total=Math.max(1,Math.ceil(visible.length/size));
   const page=Math.max(1,Math.min(total,parseInt(params.get('page'),10)||1));
   const first=(page-1)*size;
@@ -215,7 +265,7 @@ async function route(scroll=true) {
   }
 }
 // In-page jumps should keep the shareable selection in the address.
-for (const a of document.querySelectorAll('a[href="#explorer"], a[href="#method"], a[href="#history-title"]')) {
+for (const a of document.querySelectorAll('a[href="#explorer"], a[href="#method"], a[href="#history-title"], a[href="#start"]')) {
   a.onclick=e=>{
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -225,6 +275,13 @@ for (const a of document.querySelectorAll('a[href="#explorer"], a[href="#method"
   };
 }
 $('snapshot').onchange=()=>location.hash=hash({at:$('snapshot').value,browse:'1'});
+$('show-orders').onclick = () => move('selection');
+$('query').onkeydown = e => {
+  if (e.key === 'Enter' && !e.isComposing) {
+    e.preventDefault();
+    move('selection');
+  }
+};
 $('query').oninput=()=>{
   if (!params) return;
   history.replaceState(null,'',change({q:$('query').value}));

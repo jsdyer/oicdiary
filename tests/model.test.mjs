@@ -30,3 +30,17 @@ test('all worked examples resolve in their pinned archive with matching official
     assert.equal(rows.find(r=>r.order===p.get('order')).source_url,official.replaceAll('&amp;','&'));
   }
 });
+
+import {approvalMonths} from '../web/model.mjs';
+test('diary tabs retain non-date filters and distinguish uncovered months from zero hits',()=>{
+  const scope = 'All returned orders approved 2026-01-01 through 2026-03-04';
+  const q = new URLSearchParams('department=A&date=2026-01-01&month=2026-01&topic=disasters');
+  const book = approvalMonths(records,q,scope);
+  assert.equal(book.end,'2026-03-04');
+  assert.equal(book.months.length,12);
+  assert.deepEqual(book.months.slice(0,4).map(m => m.count),[1,0,0,null]);
+  assert.equal(q.get('date'),'2026-01-01');
+  q.delete('topic');
+  assert.deepEqual(approvalMonths(records,q,scope).months.slice(0,4).map(m => m.count),[1,1,0,null]);
+  assert.equal(approvalMonths(records,q,'unknown dates'),null);
+});

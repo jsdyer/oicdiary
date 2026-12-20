@@ -9,6 +9,10 @@ Open the Yukon cold wave example. The January event and the November approval ha
 Topic shortcuts show counts within the selected capture. Choose a bar to narrow the list, or open a title for its summary, documents and a link to that order. The separate Gazette finder covers recent issues and selected tables of contents.
 <!-- /coolcode:guide -->
 
+Choose a month to see approved orders in the selected capture. Counts use the current keywords, subject, department and authority. Selecting a month replaces both date filters. A dash marks months outside the collection period. The latest month can be partial.
+
+Open an order and use Previous and Next to step through the matching decisions, including across page boundaries. Return to results opens the page containing that order. The week comparison starts on the order’s approval date and opens the separate calendar with its own coverage and no search filters.
+
 ## Sources and interpretation
 
 The official searchable database covers 1990 onward. Each capture covers orders approved in the year of collection through the displayed cutoff. Switching captures resets the filters. The six worked examples open a fixed November 30, 2026 capture to keep the links useful across annual rollovers.
