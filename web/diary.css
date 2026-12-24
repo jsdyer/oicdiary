@@ -132,3 +132,4 @@ tr:hover td { background: #fcf8ef; }
   .reader > a:first-child { flex-basis: 100%; }
   .facets { grid-template-columns: 1fr; }
 }
+.detail .gazette{border-left:3px solid currentColor;padding:.5rem .9rem;overflow-wrap:anywhere}

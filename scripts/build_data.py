@@ -18,4 +18,4 @@ def assemble(root,stage):
     (stage/'feed.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>'+escape(tool['title']+' · snapshot diary')+'</title><link>'+url+'</link><description>New captures and observed changes; baseline is not a historical event.</description>'+''.join(items)+'</channel></rss>')
 
     from gazette_page import render_gazette
-    render_gazette(stage)
+    render_gazette(stage, current, history)

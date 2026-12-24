@@ -14,6 +14,7 @@ function link(label,href,cls) {
   a.href = href;
   return a;
 }
+const gazette = JSON.parse($('gazette-links')?.textContent || '{}');
 const number = n => n.toLocaleString('en-CA');
 const labels = {department:'Department code',statute:'Legal authority',month:'Approval month',date:'Approval date'};
 const size = 25;
@@ -170,12 +171,24 @@ function detail(r) {
     out.append(el('p','That order is unavailable in this selection. Clear filters or choose another capture.'));
     return;
   }
-  out.append(el('p','P.C. '+r.order+' · Approved '+r.date,'eyebrow'),el('h2',r.title),el('p',r.summary));
+  const candidate = gazette[r.order];
+  const issue = candidate?.pco === r.date && candidate.at === data.captured_at ? candidate : null;
+  const dateLabel = issue && issue.days === null ? 'PCO date' : 'Approved';
+  out.append(el('p','P.C. '+r.order+' · '+dateLabel+' '+r.date,'eyebrow'),el('h2',r.title),el('p',r.summary));
   const docs=[...new Set([r.source_url,...(r.attachments||[])].filter(Boolean))];
   const links=el('div',null,'links');
   docs.forEach((url,i)=>links.append(link(i?'Attachment '+(i+1):'Read the official record ↗',url)));
   links.append(link('Link to this order',orderLink(r,capture())));
   out.append(links);
+  if (issue) {
+    const note = el('p',null,'gazette');
+    const timing = issue.days === null
+      ? 'Dates differ. PCO lists ' + issue.pco + '. The Gazette prints ' + issue.printed + ' beside the P.C. number.'
+      : issue.days + (issue.days===1?' day':' days') + ' from approval to issue.';
+    note.append(link(issue.title,issue.url),el('br'),timing + ' Matched by ' + issue.basis + '. ',
+      link('Check for corrections','./gazette/#corrections'));
+    out.append(note);
+  }
   const dl=el('dl');
   for (const [key,label] of Object.entries({...labels,registration:'Registration',bill:'Bill',chapter:'Chapter',chapter_year:'Chapter year'})) {
     if (!r[key] || r[key]==='N/A' || ['month','date'].includes(key)) continue;

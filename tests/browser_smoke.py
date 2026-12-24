@@ -75,6 +75,44 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
    assert 'No February 29' in page.inner_text('#years')
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    assert not errors,errors
+   page.goto(f'http://127.0.0.1:{server.server_address[1]}/gazette/')
+   page.locator('#filters').wait_for()
+   assert page.locator('details:visible').count()==24
+   assert page.locator('#corrections a').count()==2
+   page.select_option('#part','2')
+   assert page.locator('details:visible').count()==12
+   page.select_option('#part','')
+   page.select_option('#scope','extras')
+   assert not page.locator('details[data-extra="0"]:visible').count()
+   page.locator('#differences').click()
+   page.wait_for_function("location.hash==='#different'")
+   page.reload()
+   page.wait_for_selector('#scope')
+   assert page.input_value('#scope')=='different'
+   assert page.locator('details li:visible').count()==page.locator('.different').count()
+   if page.locator('.different').count():
+    page.locator('.different a').first.click()
+    page.locator('#detail .gazette').wait_for()
+    assert 'Dates differ' in page.inner_text('#detail')
+    assert 'days from approval' not in page.inner_text('#detail')
+    page.go_back()
+    page.locator('#scope').wait_for()
+   page.select_option('#scope','orders')
+   page.fill('#query','unmatched_example_87462')
+   assert page.locator('details:visible').count()==0
+   matches=page.locator('li .match a')
+   if matches.count():
+    label=matches.first.text_content()
+    page.fill('#query',label)
+    match=page.locator('li .match a:visible').first
+    assert match.inner_text()==label
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    match.click()
+    page.locator('#detail .gazette a').first.wait_for()
+    assert page.locator('#detail .gazette a').first.get_attribute('href').startswith('https://gazette.gc.ca/')
+    assert label in page.inner_text('#detail')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   assert not errors,errors
   browser.close()
  server.shutdown()
 print('Desktop/mobile flows and CSV passed')

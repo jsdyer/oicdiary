@@ -6,7 +6,7 @@ Open https://coolcode.ca/oicdiary/
 
 <!-- coolcode:guide -->
 Open the Yukon cold wave example. The January event and the November approval have different dates. Choose the same legal authority to browse other emergencies. For a second route, open the railway repeal in the worked examples, then choose the same approval date to find the replacement rules.
-Topic shortcuts show counts within the selected capture. Choose a bar to narrow the list, or open a title for its summary, documents and a link to that order. The separate Gazette finder covers recent issues and selected tables of contents.
+Topic shortcuts show counts within the selected capture. Choose a bar to narrow the list, or open a title for its summary, documents and a link to that order. In the Gazette finder, choose issues with linked orders. Search by P.C., SI or SOR number and open a match to compare dates. Choose Where dates differ to see both sources. Follow a worked erratum back to the original regulations.
 <!-- /coolcode:guide -->
 
 Choose a month to see approved orders in the selected capture. Counts use the current keywords, subject, department and authority. Selecting a month replaces both date filters. A dash marks months outside the collection period. The latest month can be partial.
@@ -59,7 +59,11 @@ GitHub Actions schedules refreshes through [pages.yml](.github/workflows/pages.y
 The [CoolCode VPS watchdog](https://github.com/jsdyer/jsdyer.github.io/tree/main/services/refresh-watchdog) checks the central registry every five minutes. With GitHub App access, it can request an overdue run through GitHub Actions after a grace period. A dispatch alone does not confirm publication. Compare the [run history](https://github.com/jsdyer/oicdiary/actions) with the published timestamps in the [target list](https://github.com/jsdyer/jsdyer.github.io/blob/main/services/refresh-watchdog/targets.json).
 <!-- /schedule-reliability -->
 
-The scheduled run also executes `python3 scripts/gazette.py`. The bounded Part I/II feed index keeps twelve issues per part and indexes the tables of contents for four regular issues in each. The source-linked consultation example carries its own explicit date.
+The scheduled run also executes `python3 scripts/gazette.py`. It follows the [Canada Gazette publications directory](https://gazette.gc.ca/rp-pr/publications-eng.html) to the Part I and II annual tables. It keeps 12 issues per part including extras, indexes four regular tables of contents per part and reads directly linked extras. Comment dates come from consultation forms. No Gazette RSS feed is required.
+
+The [issue finder](https://coolcode.ca/oicdiary/gazette/) matches a printed P.C. number and approval date or, for regular Part II instruments, the printed P.C. number plus a unique SI or SOR registration and identical issue date in the PCO record. When the P.C. dates disagree, show both and omit the interval. Leading zeroes in registration serials are ignored. For example, [PCO](https://orders-in-council.canada.ca/attachment.php?attach=49380&lang=en&pc-number=2026-1169) and [the Gazette](https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/si-tr76-eng.html) give different dates for P.C. 2026-1169. Only unambiguous matches link to a specific capture. The last capture of the prior year remains available while issues overlap. An absent link says nothing about whether an order was published. Issue dates alone cannot establish first online appearance or entry into force. [A worked erratum](https://coolcode.ca/oicdiary/gazette/#corrections) traces an explicit correction by hand.
+
+If a source fails, listings regress or the newest regular issue is older than 21 days in Part I or 35 in Part II, the collector warns and retains the last usable index and check date. Inspect the annual links and parser fixtures before changing these limits. The PCO capture can refresh independently.
 
 ### Navigation on subpages
 
@@ -77,4 +81,4 @@ Use the existing collector requirements and run `python3 scripts/calendar_data.p
 
 ## From approval to publication
 
-For [P.C. 2026-1162](https://gazette.gc.ca/rp-pr/p1/2026/2026-12-12/html/order-decret-eng.html), the Part I issue date is 17 days after the approval date. This worked example is a manual cross-reference. The Privy Council Office confirmed in December 2026 that the order site has no bulk download, API or RSS feed. The diary feed describes our captures only.
+For [P.C. 2026-1162](https://gazette.gc.ca/rp-pr/p1/2026/2026-12-12/html/order-decret-eng.html), the Part I issue date is 17 days after the approval date. The example stays available as the rolling issue window moves on. The Privy Council Office confirmed in December 2026 that the order site has no bulk download, API or RSS feed. The diary feed describes our captures only.
