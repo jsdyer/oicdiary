@@ -18,7 +18,7 @@ from gazette_matches import candidates, captures_for_issues, instrument
 ROOT = Path(__file__).resolve().parents[1]
 ISSUE_LIMIT = 12
 INDEX_LIMIT = 4
-DOCUMENT = re.compile(r'(?:reg\d+|notice-avis|commis|order-decret|parliament-parlement|misc-divers|sup\d+|(?:sor-dors|si-tr)\d+|errat(?:um|a)-errat(?:a|um)\d*)-eng\.html')
+DOCUMENT = re.compile(r'(?:reg\d+|notice-avis|commis|order-decret|parliament-parlement|misc-divers|sup\d+|(?:sor-dors|si-tr)\d+|errat(?:um|a)(?:-errat(?:a|um))?\d*)-eng\.html')
 PC = re.compile(r'P\.\s*C\.\s*(\d{4})-(\d{1,5})\s+([A-Za-z]+ \d{1,2}, \d{4})')
 
 
@@ -93,7 +93,9 @@ def comment_deadline(markup):
 def printed_orders(doc):
     # Citations embedded in paragraphs can refer to older orders.
     orders = {}
-    for p in doc.xpath('//main//p'):
+    for p in doc.xpath('//main//*[self::p or self::h2 or self::h3 or self::h4 or self::h5 or self::h6]'):
+        if p.xpath('ancestor::aside | ancestor::dd | ancestor::*[@role="note"]'):
+            continue
         match = PC.fullmatch(text(p))
         if match:
             year, number, day = match.groups()

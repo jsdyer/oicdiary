@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When P.C. dates differ · Canadian Orders in Council, 2024–2026</title>
+<meta name="description" content="Compare 776 Privy Council Office dates with dated P.C. lines in the Canada Gazette. Inspect the November 2026 group and download the source pairs.">
+<link rel="canonical" href="https://coolcode.ca/oicdiary/gazette/dates/">
+<link rel="stylesheet" href="../screen.css">
+<link rel="stylesheet" href="./dates.css">
+<script type="module" src="./dates.mjs"></script>
+<script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a href="/">CoolCode.ca</a> / <a href="../../">Order in Council Diary</a> / <a href="../">Gazette issues</a></nav>
+<p class="kicker">Records comparison &nbsp; • &nbsp; January 2024 to December 23, 2026</p>
+<h1>When do the P.C. dates differ?</h1>
+<p>For the same order number, compare the Privy Council Office (PCO) “Date Made” with the date printed beside the P.C. number in the Canada Gazette. The issue date is a separate field.</p>
+<div class="lead">
+<div class="main-number"><span>Different dates</span><strong>19 <small>of 776</small></strong><b>2.45% of matched orders</b></div>
+<div><h2>One Friday accounts for 14 of the 19.</h2>
+<p>For P.C. 2026-1165 through 2026-1178, PCO gives Friday, November 27. The Gazette gives Monday, November 30. The dates agree on all 348 other Friday orders in this comparison.</p>
+<p>Set that group aside and the rate drops to <strong>5 of 762 (0.66%)</strong>. The documents do not explain why the dates differ.</p>
+<a href="#day=2026-11-27">Inspect the 14 orders ↓</a> <a href="#set=other">See the other five ↓</a></div>
+</div>
+</header>
+<main>
+<section id="timeline">
+<h2>Six dates account for every difference</h2>
+<p>Each square represents one matched order on that PCO date. Choose a row to compare all orders from that date. The other 161 PCO dates had no differences in this sample.</p>
+<div class="legend"><span><i></i> Dates differ</span><span><b></b> Same date</span></div>
+<div class="days">@@GROUPS@@</div>
+<p class="aside">By PCO year, dates differed on <a href="#year=2024">1 of 254</a> orders in 2024, <a href="#year=2025">4 of 289</a> in 2025 and <a href="#year=2026">14 of 233</a> in 2026. The November group accounts for every 2026 difference here.</p>
+</section>
+<section id="records" tabindex="-1">
+<h2>Check the records</h2>
+<p>Open the P.C. number for the PCO record. Open the printed date for the Gazette page. The difference counts calendar days from the PCO date to the printed date.</p>
+<p class="downloads"><a href="./orders.csv" download>All 776 matches (CSV)</a> · <a href="./excluded.csv" download>11 excluded entries (CSV)</a> · <a href="../../data/gazette-dates.json">Study data (JSON)</a></p>
+<noscript>Download the CSV to compare individual records without JavaScript.</noscript>
+<form hidden id="search">
+<label>Show<select id="set">
+<option value="diff">Different dates</option>
+<option value="all">All matched orders</option>
+<option value="other">Differences outside Nov 27</option>
+<option value="fridays">All Friday orders</option>
+<option value="equal">Same date</option>
+</select></label>
+<label>PCO year<select id="year"><option value="">All years</option><option>2026</option><option>2025</option><option>2024</option></select></label>
+<label>Number or date<input id="find" type="search" placeholder="2026-1169" autocomplete="off"></label>
+<button type="reset">Reset</button>
+</form>
+<div id="summary" role="status"></div>
+<div id="results" hidden>
+<table><thead><tr><th>P.C. number</th><th>PCO date</th><th>Gazette P.C. date</th><th>Difference</th><th>Issue date</th></tr></thead><tbody id="orders"></tbody></table>
+<button type="button" id="more">Show more</button></div>
+</section>
+<section id="correction">
+<h2>What a confirmed correction looks like</h2>
+<p>An earlier example shows how to check. For P.C. 2023-0316, the <a href="https://orders-in-council.canada.ca/attachment.php?attach=43475&amp;lang=en&amp;pc-number=2023-0316">PCO record</a> gives March 31. The <a href="https://gazette.gc.ca/rp-pr/p2/2023/2023-04-12/html/sor-dors70-eng.html">April 12 issue of Part II</a> printed March 9. A <a href="https://gazette.gc.ca/rp-pr/p2/2023/2023-05-10/html/erratum-eng.html">May 10 erratum</a> explicitly replaced March 9 with March 31.</p>
+<p>This example falls outside the study period. A difference alone cannot tell us which date to use or whether a correction followed.</p>
+</section>
+<section id="method"><h2>What went into the count?</h2>
+<p>This fixed comparison uses <a href="https://gazette.gc.ca/rp-pr/publications-eng.html">Canada Gazette</a> Parts I and II from January 2024 through December 23, 2026. We checked 190 Part I issues for Orders in Council sections and extra editions, and 88 Part II issues for bilingual P.C. lines in registration blocks. The search used HTML and PDF text, so it can miss headings. We read all four headers in the <a href="https://gazette.gc.ca/rp-pr/p2/2026/2026-07-29/pdf/g2-16015.pdf#page=2">July 29, 2026 issue</a> by hand because its searchable text was incomplete.</p>
+<p>We matched the printed number, allowing leading zeroes, to <a href="https://orders-in-council.canada.ca/">Privy Council Office</a> search records for 2024–2025 saved December 17 and 2026 records saved December 21. The match did not require the dates to agree. Each included number appears once. Part I supplied 23 matches and Part II supplied 753.</p>
+<p>Of 787 dated entries, seven were for earlier order years, two shared a number, one had different English and French numbers, and one had no counterpart in the PCO capture. We excluded all 11. This selection cannot measure every order, every mention of an order or the rate of errors. The latest year is partial, and some orders appear in later issues.</p>
+<p>PDF links use the page position in the file. The numbers printed on the pages may differ. <a href="../">The rolling Gazette finder</a> checks a smaller window and uses additional registration or title checks for some matches.</p>
+</section>
+</main>
+<footer><a href="../../">Order in Council Diary</a> · <a href="/report/?tool=oicdiary">Report an issue</a> · By Jeffrey Dyer</footer>
+<script type="application/json" id="dataset">@@ROWS@@</script>
+</body></html>

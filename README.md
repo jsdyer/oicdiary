@@ -6,7 +6,7 @@ Open https://coolcode.ca/oicdiary/
 
 <!-- coolcode:guide -->
 Open the Yukon cold wave example. The January event and the November approval have different dates. Choose the same legal authority to browse other emergencies. For a second route, open the railway repeal in the worked examples, then choose the same approval date to find the replacement rules.
-Topic shortcuts show counts within the selected capture. Choose a bar to narrow the list, or open a title for its summary, documents and a link to that order. In the Gazette finder, choose issues with linked orders. Search by P.C., SI or SOR number and open a match to compare dates. Choose Where dates differ to see both sources. Follow a worked erratum back to the original regulations.
+Topic shortcuts show counts within the selected capture. Choose a bar to narrow the list, or open a title for its summary, documents and a link to that order. In the Gazette finder, choose issues with linked orders. Search by P.C., SI or SOR number and open a match to compare dates. Choose Where dates differ to see both sources. Compare the dates on 776 orders across three years, remove the November 2026 group and trace a correction to a P.C. date.
 <!-- /coolcode:guide -->
 
 Choose a month to see approved orders in the selected capture. Counts use the current keywords, subject, department and authority. Selecting a month replaces both date filters. A dash marks months outside the collection period. The latest month can be partial.
@@ -82,3 +82,9 @@ Use the existing collector requirements and run `python3 scripts/calendar_data.p
 ## From approval to publication
 
 For [P.C. 2026-1162](https://gazette.gc.ca/rp-pr/p1/2026/2026-12-12/html/order-decret-eng.html), the Part I issue date is 17 days after the approval date. The example stays available as the rolling issue window moves on. The Privy Council Office confirmed in December 2026 that the order site has no bulk download, API or RSS feed. The diary feed describes our captures only.
+
+### Comparing P.C. dates across three years
+
+The [date study](https://coolcode.ca/oicdiary/gazette/dates/) uses a fixed sample from 278 Gazette issues through December 23, 2026. It compares the PCO Date Made with the date beside the Gazette P.C. number. The issue and registration dates have different meanings. The dated PCO sources are the calendar and the December 21 archive. The rolling finder and the weekly data collection do not change this study.
+
+To reproduce the sample, install the collector requirements and Poppler, then run `python3 scripts/collect_gazette_dates.py --cache /tmp/gazette-audit --download`. Omit `--download` to repeat from that cache offline. The collector reads Part I order sections and extras, and Part II registration headers. Four headers in the July 29, 2026 PDF required manual transcription. A changed PDF requires fresh review. A text search may miss other headers. The offline build checks the included pairs against PCO and produces both orders.csv and excluded.csv. Review sources, exclusions, totals and page copy together before revising this snapshot.

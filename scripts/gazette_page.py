@@ -60,6 +60,7 @@ def render_gazette(stage, current, history):
         entries.append(f'''<details data-part="{issue['part']}" data-matches="{count}" data-extra="{int(issue['extra'])}">
         <summary>{escape(issue['title'])} {badge}</summary><p>{" · ".join(links)}</p>{listing}</details>''')
     content = f'''<p class="stamp">Indexes checked {data["checked"]} UTC · {len(issues)} issues · {len(matches)} linked orders · <a href="./#different" id="differences">{different} with different dates</a></p>
+    <p><a href="./dates/"><strong>Compare dates across 2024–2026</strong></a> · Explore 776 matched orders in a separate historical study. The counts above cover only the rolling issue finder.</p>
     <p>Search the latest 12 issues of each part, including extras. Titles and document numbers cover the four most recent regular issues per part and selected extra editions. <a href="#method">How do we match orders?</a> · <a href="#corrections">Trace a correction</a></p>
     <div class="controls" hidden id="filters">
     <label>Gazette part<select id="part"><option value="">Both parts</option><option value="1">Part I</option><option value="2">Part II</option></select></label>

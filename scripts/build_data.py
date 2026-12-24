@@ -19,3 +19,5 @@ def assemble(root,stage):
 
     from gazette_page import render_gazette
     render_gazette(stage, current, history)
+    from gazette_study import render_study
+    render_study(stage)

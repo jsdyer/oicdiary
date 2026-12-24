@@ -115,6 +115,29 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
     assert label in page.inner_text('#detail')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    assert not errors,errors
+   page.goto(f'http://127.0.0.1:{server.server_address[1]}/gazette/dates/')
+   rows=page.locator('#orders tr')
+   rows.first.wait_for()
+   assert rows.count()==19
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   page.locator('.days [data-day="2026-11-27"]').click()
+   page.wait_for_function("document.querySelectorAll('#orders tr').length===14")
+   page.reload()
+   rows.first.wait_for()
+   assert rows.count()==14
+   page.select_option('#set','other')
+   assert rows.count()==5 and '28 days earlier' in page.inner_text('#orders')
+   page.select_option('#set','fridays')
+   assert rows.count()==40 and 'of 362' in page.inner_text('#summary')
+   page.click('#more')
+   assert rows.count()==80
+   page.select_option('#set','all')
+   page.fill('#find','P.C. 2026-1162')
+   assert rows.count()==1 and 'Same date' in rows.first.inner_text()
+   assert rows.first.locator('a').nth(1).get_attribute('href').startswith('https://gazette.gc.ca/')
+   page.click('#search button[type=reset]')
+   assert rows.count()==19 and page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   assert not errors,errors
   browser.close()
  server.shutdown()
 print('Desktop/mobile flows and CSV passed')
