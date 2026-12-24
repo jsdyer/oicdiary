@@ -7,7 +7,7 @@ function filter() {
   const words = query.value.trim().toLocaleLowerCase().split(/\s+/);
   let count = 0;
   for (const issue of issues) {
-    const title = issue.querySelector('summary').textContent.toLocaleLowerCase();
+    const title = issue.querySelector('summary').firstChild.textContent.toLocaleLowerCase();
     const terms = words.filter(word => !title.includes(word));
     let visible = !terms.length && scope.value !== 'different';
     for (const row of issue.querySelectorAll('li')) {
@@ -21,6 +21,13 @@ function filter() {
       || (scope.value === 'orders' && issue.dataset.matches === '0')
       || (scope.value === 'extras' && issue.dataset.extra === '0')
       || !visible;
+    const badge = issue.querySelector('summary span');
+    if (badge) {
+      const total = Number(issue.dataset.matches);
+      const shown = issue.querySelectorAll('li:not([hidden]) .match').length;
+      badge.textContent = (shown === total ? total : shown + ' of ' + total)
+        + (total === 1 ? ' linked order' : ' linked orders');
+    }
     if (!issue.hidden) count++;
     issue.open = !issue.hidden && (Boolean(query.value.trim()) || scope.value === 'different');
   }

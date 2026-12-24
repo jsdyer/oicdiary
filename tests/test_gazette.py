@@ -24,10 +24,11 @@ class GazetteTest(unittest.TestCase):
 
     def test_read_registration_and_label_errata(self):
         url='https://gazette.gc.ca/rp-pr/p2/2026/2026-12-16/html/index-eng.html'
-        markup="""<main><ul><li><a href="si-tr83-eng.html">Order</a> SI/2026-083</li>
+        markup="""<main><ul><li><a href="si-tr83-eng.html">Order<br>Example Act</a> SI/2026-083</li>
         <li><a href="erratum-errata-eng.html">Correction</a> SOR/2017-182</li></ul></main>"""
         first, second=contents(dict(part=2,url=url),markup)
         self.assertEqual(first['registration'],'SI/2026-83')
+        self.assertEqual(first['title'],'Order · Example Act')
         self.assertEqual(second['kind'],'Erratum')
 
 
@@ -90,3 +91,34 @@ class LinkTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'regressed'):
                     collect(path)
             self.assertEqual(path.read_text(),saved)
+
+
+    def test_only_fetch_registered_candidates_and_only_once(self):
+        import gazette, json
+        from datetime import date
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        calls=[]
+        def listing(part, *args):
+            return [dict(part=part, url=f'https://gazette.gc.ca/rp-pr/p{part}/index-eng.html',
+                         title='Example, number 1',date='2026-12-12',extra=False)]
+        def fetch(url):
+            calls.append(url)
+            if '/p1/' in url:
+                return '<main><a href="notice-avis-eng.html">News</a></main>'
+            if url.endswith('sor-dors27-eng.html'):
+                return '<main><h1>Test</h1><p>P.C. 2026-1162 November 25, 2026</p></main>'
+            return ('<main><li><a href="sor-dors27-eng.html">Match</a> SOR/2026-27</li>'
+                    '<li><a href="sor-dors28-eng.html">Other</a> SOR/2026-28</li></main>')
+        with TemporaryDirectory() as tmp, patch.multiple(gazette,discover=listing, ISSUE_LIMIT=1,INDEX_LIMIT=1):
+            folder=Path(tmp)/'data'
+            folder.mkdir()
+            (folder/'current.json').write_text(json.dumps(self.capture))
+            (folder/'history.json').write_text('[]')
+            gazette.collect(folder/'gazette.json',fetch,date(2026,12,13))
+            self.assertEqual([url.rsplit('/',1)[1] for url in calls if 'sor-dors' in url],['sor-dors27-eng.html'])
+            saved=(folder/'gazette.json').read_bytes()
+            with self.assertRaisesRegex(ValueError,'days old'):
+                gazette.collect(folder/'gazette.json',fetch,date(2027,1,15))
+            self.assertEqual((folder/'gazette.json').read_bytes(),saved)

@@ -91,6 +91,8 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
    assert page.input_value('#scope')=='different'
    assert page.locator('details li:visible').count()==page.locator('.different').count()
    if page.locator('.different').count():
+    first=page.locator('details:visible').first
+    assert int(first.locator('summary span').inner_text().split()[0])==first.locator('.different').count()
     page.locator('.different a').first.click()
     page.locator('#detail .gazette').wait_for()
     assert 'Dates differ' in page.inner_text('#detail')

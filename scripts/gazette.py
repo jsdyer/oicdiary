@@ -52,6 +52,10 @@ def contents(issue, markup):
         if (parent != issue['url'].rsplit('/',1)[0] or not DOCUMENT.fullmatch(filename)
                 or url in seen):
             continue
+        # A hard break separates the instrument title from the enabling act.
+        for br in link.xpath('.//br'):
+            if br.tail and br.tail.strip():
+                br.tail = ' · ' + br.tail
         title = text(link)
         if not title:
             continue
@@ -141,7 +145,10 @@ def snapshot(fetch, today):
                 if issue['extra'] and not issue['url'].endswith('/index-eng.html'):
                     issue['contents'] = [dict(title=issue['title'],url=url,kind='Extra edition')
                                          for url in [issue['url'], *issue.get('additional_urls', [])]]
-            items = [item for issue in selected for item in issue.get('contents',[])]
+            # Defer Part II instrument pages until a registration and date
+            # identify a candidate. Fetch each candidate only once.
+            items = [item for issue in selected for item in issue.get('contents', [])
+                     if item['kind'] != 'Published instrument']
             list(pool.map(partial(enrich,fetch=fetch),items))
         rows.extend(selected)
     return dict(checked=today.isoformat(), directory=DIRECTORY, issues=rows)
