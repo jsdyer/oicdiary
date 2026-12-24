@@ -93,7 +93,18 @@ class LinkTest(unittest.TestCase):
             self.assertEqual(path.read_text(),saved)
 
 
-    def test_only_fetch_registered_candidates_and_only_once(self):
+    def test_missing_registration_requires_date_or_full_title(self):
+        self.row.update(registration='N/A', title='First Remission Order')
+        self.assertEqual(self.matches()['2026-1162']['days'],17)
+        self.item['printed_orders']['2026-1162']='2026-11-28'
+        self.item['document_title']='Second Remission Order'
+        self.assertFalse(self.matches())
+        self.item['document_title']='First Remission Order'
+        self.assertIsNone(self.matches()['2026-1162']['days'])
+        self.row['registration']='Registration: SOR/2026-0028 Publication Date: 2026-12-12'
+        self.assertFalse(self.matches())
+
+    def test_check_each_instrument_only_once(self):
         import gazette, json
         from datetime import date
         from pathlib import Path
@@ -109,6 +120,8 @@ class LinkTest(unittest.TestCase):
                 return '<main><a href="notice-avis-eng.html">News</a></main>'
             if url.endswith('sor-dors27-eng.html'):
                 return '<main><h1>Test</h1><p>P.C. 2026-1162 November 25, 2026</p></main>'
+            if url.endswith('sor-dors28-eng.html'):
+                return '<main><h1>Second item</h1><p>No order.</p></main>'
             return ('<main><li><a href="sor-dors27-eng.html">Match</a> SOR/2026-27</li>'
                     '<li><a href="sor-dors28-eng.html">Other</a> SOR/2026-28</li></main>')
         with TemporaryDirectory() as tmp, patch.multiple(gazette,discover=listing, ISSUE_LIMIT=1,INDEX_LIMIT=1):
@@ -117,7 +130,7 @@ class LinkTest(unittest.TestCase):
             (folder/'current.json').write_text(json.dumps(self.capture))
             (folder/'history.json').write_text('[]')
             gazette.collect(folder/'gazette.json',fetch,date(2026,12,13))
-            self.assertEqual([url.rsplit('/',1)[1] for url in calls if 'sor-dors' in url],['sor-dors27-eng.html'])
+            self.assertCountEqual([url.rsplit('/',1)[1] for url in calls if 'sor-dors' in url],['sor-dors27-eng.html', 'sor-dors28-eng.html'])
             saved=(folder/'gazette.json').read_bytes()
             with self.assertRaisesRegex(ValueError,'days old'):
                 gazette.collect(folder/'gazette.json',fetch,date(2027,1,15))

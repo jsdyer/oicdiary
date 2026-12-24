@@ -282,7 +282,11 @@
           "title": "Assessments Done Under Subsection 23(1) of the Species at Risk Act (Purple Wartyback and Three Other Wildlife Species) — Order Acknowledging Receipt of the · Species at Risk Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-16/html/si-tr83-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-83"
+          "registration": "SI/2026-83",
+          "printed_orders": {
+            "2026-1216": "2026-12-07"
+          },
+          "document_title": "Order Acknowledging Receipt of the Assessments Done Under Subsection 23(1) of the Species at Risk Act (Purple Wartyback and Three Other Wildlife Species)"
         },
         {
           "title": "Bank of Canada Assessment of Fees Regulations · Bank of Canada Act",
@@ -291,7 +295,8 @@
           "registration": "SOR/2026-255",
           "printed_orders": {
             "2026-1168": "2026-11-30"
-          }
+          },
+          "document_title": "Bank of Canada Assessment of Fees Regulations"
         },
         {
           "title": "Canadian Payments Association Election of Directors Regulations — Regulations Amending the · Canadian Payments Act",
@@ -300,7 +305,8 @@
           "registration": "SOR/2026-258",
           "printed_orders": {
             "2026-1173": "2026-11-30"
-          }
+          },
+          "document_title": "Regulations Amending the Canadian Payments Association Election of Directors Regulations"
         },
         {
           "title": "College of Patent Agents and Trademark Agents — By-laws Amending the By-laws of the · College of Patent Agents and Trademark Agents Act",
@@ -315,7 +321,8 @@
           "registration": "SOR/2026-261",
           "printed_orders": {
             "2026-1176": "2026-11-30"
-          }
+          },
+          "document_title": "Order Amending Schedule IV to the Controlled Drugs and Substances Act (Zuranolone)"
         },
         {
           "title": "Controlled Substances Regulations (Zuranolone) — Regulations Amending the · Controlled Drugs and Substances Act",
@@ -324,13 +331,18 @@
           "registration": "SOR/2026-260",
           "printed_orders": {
             "2026-1175": "2026-11-30"
-          }
+          },
+          "document_title": "Regulations Amending the Controlled Substances Regulations (Zuranolone)"
         },
         {
           "title": "Debts Arising from Unauthorized Payments Made to Canadian Rangers for the Use of Their Personal Vehicles and Equipment Remission Order · Financial Administration Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-16/html/si-tr84-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-84"
+          "registration": "SI/2026-84",
+          "printed_orders": {
+            "2026-1219": "2026-12-07"
+          },
+          "document_title": "Debts Arising from Unauthorized Payments Made to Canadian Rangers for the Use of Their Personal Vehicles and Equipment Remission Order"
         },
         {
           "title": "Foreign Interference and Security of Information Act — Order Amending Schedule 1 to the · Foreign Interference and Security of Information Act",
@@ -339,13 +351,18 @@
           "registration": "SOR/2026-259",
           "printed_orders": {
             "2026-1174": "2026-11-30"
-          }
+          },
+          "document_title": "Order Amending Schedule 1 to the Foreign Interference and Security of Information Act"
         },
         {
           "title": "Malek Batal Remission Order · Financial Administration Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-16/html/si-tr80-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-80"
+          "registration": "SI/2026-80",
+          "printed_orders": {
+            "2026-1177": "2026-11-30"
+          },
+          "document_title": "Malek Batal Remission Order"
         },
         {
           "title": "Marine mammal Regulations (Southern Resident Killer Whale Approach Distance) — Regulations Amending the · Fisheries Act",
@@ -360,19 +377,28 @@
           "registration": "SOR/2026-257",
           "printed_orders": {
             "2026-1172": "2026-11-30"
-          }
+          },
+          "document_title": "Regulations Amending the Metal and Diamond Mining Effluent Regulations"
         },
         {
           "title": "Minister of Public Works and Government Services as the Appropriate Minister for Major Projects Infrastructure Canada Inc. for the Purposes of Part X of the Financial Administration Act — Order Designating the · Financial Administration Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-16/html/si-tr82-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-82"
+          "registration": "SI/2026-82",
+          "printed_orders": {
+            "2026-1212": "2026-12-03"
+          },
+          "document_title": "Order Designating the Minister of Public Works and Government Services as the Appropriate Minister for Major Projects Infrastructure Canada Inc. for the Purposes of Part X of the Financial Administration Act"
         },
         {
           "title": "Minister of State (Nature) and Assigning the Minister of State (Nature) to Assist Several Ministers — Order Terminating the Assignment of the · Ministries and Ministers of State Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-16/html/si-tr77-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-77"
+          "registration": "SI/2026-77",
+          "printed_orders": {
+            "2026-1164": "2026-11-25"
+          },
+          "document_title": "Order Terminating the Assignment of the Minister of State (Nature) and Assigning the Minister of State (Nature) to Assist Several Ministers"
         },
         {
           "title": "Ontario Fishery Regulations, 2007 — Regulations Amending the · Fisheries Act",
@@ -381,25 +407,38 @@
           "registration": "SOR/2026-266",
           "printed_orders": {
             "2026-1217": "2026-12-07"
-          }
+          },
+          "document_title": "Regulations Amending the Ontario Fishery Regulations, 2007"
         },
         {
           "title": "Order Fixing December 1, 2026 as the Day on Which Section 604 of the Budget 2025 Implementation Act, No. 1 Comes into Force · Budget 2025 Implementation Act, No. 1",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-16/html/si-tr78-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-78"
+          "registration": "SI/2026-78",
+          "printed_orders": {
+            "2026-1165": "2026-11-30"
+          },
+          "document_title": "Order Fixing December 1, 2026 as the Day on Which Section 604 of the Budget 2025 Implementation Act, No. 1 Comes into Force"
         },
         {
           "title": "Order Fixing December 31, 2026 as the Day on Which Certain Provisions of the Budget Implementation Act, 2023, No. 1 Come into Force · Budget Implementation Act, 2023, No. 1",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-16/html/si-tr81-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-81"
+          "registration": "SI/2026-81",
+          "printed_orders": {
+            "2026-1178": "2026-11-30"
+          },
+          "document_title": "Order Fixing December 31, 2026 as the Day on Which Certain Provisions of the Budget Implementation Act, 2023, No. 1 Come into Force"
         },
         {
           "title": "Order Fixing January 1, 2027 as the Day on Which Certain Provisions of the Spring Economic Update 2026 Implementation Act Come into Force · Spring Economic Update 2026 Implementation Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-16/html/si-tr79-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-79"
+          "registration": "SI/2026-79",
+          "printed_orders": {
+            "2026-1166": "2026-11-30"
+          },
+          "document_title": "Order Fixing January 1, 2027 as the Day on Which Certain Provisions of the Spring Economic Update 2026 Implementation Act Come into Force"
         },
         {
           "title": "Retail Payment Activities Regulations — Regulations Amending the · Retail Payment Activities Act",
@@ -408,7 +447,8 @@
           "registration": "SOR/2026-254",
           "printed_orders": {
             "2026-1167": "2026-11-30"
-          }
+          },
+          "document_title": "Regulations Amending the Retail Payment Activities Regulations"
         },
         {
           "title": "Royal Canadian Mounted Police Superannuation Regulations — Regulations Amending the · Royal Canadian Mounted Police Superannuation Act",
@@ -417,7 +457,8 @@
           "registration": "SOR/2026-256",
           "printed_orders": {
             "2026-1171": "2026-11-30"
-          }
+          },
+          "document_title": "Regulations Amending the Royal Canadian Mounted Police Superannuation Regulations"
         },
         {
           "title": "Financial Administration Act — Order Amending Schedule III to the · Financial Administration Act",
@@ -426,13 +467,18 @@
           "registration": "SOR/2026-265",
           "printed_orders": {
             "2026-1211": "2026-12-03"
-          }
+          },
+          "document_title": "Order Amending Schedule III to the Financial Administration Act"
         },
         {
           "title": "Special Economic Measures (Russia) Regulations — Regulations Amending the · Special Economic Measures Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-16/html/sor-dors262-eng.html",
           "kind": "Published instrument",
-          "registration": "SOR/2026-262"
+          "registration": "SOR/2026-262",
+          "printed_orders": {
+            "2026-1183": "2026-11-30"
+          },
+          "document_title": "Regulations Amending the Special Economic Measures (Russia) Regulations"
         },
         {
           "title": "Species at Risk Act (Purple Wartyback and Three Other Wildlife Species) — Order Amending Schedule 1 to the · Species at Risk Act",
@@ -441,7 +487,8 @@
           "registration": "SOR/2026-267",
           "printed_orders": {
             "2026-1218": "2026-12-07"
-          }
+          },
+          "document_title": "Order Amending Schedule 1 to the Species at Risk Act (Purple Wartyback and Three Other Wildlife Species)"
         },
         {
           "title": "Surtax on Imports of Certain Steel Goods Remission Order, 2025 — Order Amending the · Customs Tariff",
@@ -450,7 +497,8 @@
           "registration": "SOR/2026-268",
           "printed_orders": {
             "2026-1220": "2026-12-07"
-          }
+          },
+          "document_title": "Order Amending the Surtax on Imports of Certain Steel Goods Remission Order, 2025"
         },
         {
           "title": "Telecommunications Fees Regulations, 2010 — Regulations Amending the · Telecommunications Act",
@@ -493,7 +541,11 @@
           "title": "C.N.R. Company Exemption Order (Miscellaneous Program) — Regulations Repealing the · An Act for the Substantive Equality of Canada’s Official Languages",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors245-eng.html",
           "kind": "Published instrument",
-          "registration": "SOR/2026-245"
+          "registration": "SOR/2026-245",
+          "printed_orders": {
+            "2026-1098": "2026-11-20"
+          },
+          "document_title": "Regulations Repealing the C.N.R. Company Exemption Order (Miscellaneous Program)"
         },
         {
           "title": "Canada Deposit Insurance Corporation Deposit Insurance Information By-law — By-law Amending the · Canada Deposit Insurance Corporation Act",
@@ -520,13 +572,18 @@
           "registration": "SOR/2026-238",
           "printed_orders": {
             "2026-1090": "2026-11-20"
-          }
+          },
+          "document_title": "Order Amending the Certain Canned Vegetable Goods Surtax Order"
         },
         {
           "title": "Certain Canned Vegetable Goods Surtax Refund Order · Customs Tariff",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors239-eng.html",
           "kind": "Published instrument",
-          "registration": "SOR/2026-239"
+          "registration": "SOR/2026-239",
+          "printed_orders": {
+            "2026-1091": "2026-11-20"
+          },
+          "document_title": "Certain Canned Vegetable Goods Surtax Refund Order"
         },
         {
           "title": "Domestic Substances List — Order 2026-87-14-01 Amending the · Canadian Environmental Protection Act, 1999",
@@ -544,19 +601,31 @@
           "title": "Employment Equity Regulations — Regulations Amending the · Employment Equity Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors241-eng.html",
           "kind": "Published instrument",
-          "registration": "SOR/2026-241"
+          "registration": "SOR/2026-241",
+          "printed_orders": {
+            "2026-1094": "2026-11-20"
+          },
+          "document_title": "Regulations Amending the Employment Equity Regulations"
         },
         {
           "title": "Employment Insurance (Fishing) Regulations — Regulations Amending the · Employment Insurance Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors251-eng.html",
           "kind": "Published instrument",
-          "registration": "SOR/2026-251"
+          "registration": "SOR/2026-251",
+          "printed_orders": {
+            "2026-1108": "2026-11-23"
+          },
+          "document_title": "Regulations Amending the Employment Insurance (Fishing) Regulations"
         },
         {
           "title": "Employment Insurance Regulations — Regulations Amending the · Employment Insurance Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors250-eng.html",
           "kind": "Published instrument",
-          "registration": "SOR/2026-250"
+          "registration": "SOR/2026-250",
+          "printed_orders": {
+            "2026-1107": "2026-11-23"
+          },
+          "document_title": "Regulations Amending the Employment Insurance Regulations"
         },
         {
           "title": "Firearms Licences Regulations — Regulations Amending the · Firearms Act",
@@ -565,7 +634,8 @@
           "registration": "SOR/2026-253",
           "printed_orders": {
             "2026-1170": "2026-11-30"
-          }
+          },
+          "document_title": "Regulations Amending the Firearms Licences Regulations"
         },
         {
           "title": "General Import Permit No. 100 — Eligible Agriculture Goods — Order Amending · Export and Import Permits Act",
@@ -580,7 +650,8 @@
           "registration": "SOR/2026-240",
           "printed_orders": {
             "2026-1092": "2026-11-20"
-          }
+          },
+          "document_title": "Order Amending the Import Control List (2026-4)"
         },
         {
           "title": "List of Entities — Regulations Amending the Regulations Establishing a · Criminal Code",
@@ -592,7 +663,11 @@
           "title": "Order Fixing December 13, 2026 as the Day on Which Division 12 of Part 5 of the Fall Economic Statement Implementation Act, 2023 Comes into Force · Fall Economic Statement Implementation Act, 2023",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/si-tr75-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-75"
+          "registration": "SI/2026-75",
+          "printed_orders": {
+            "2026-1106": "2026-11-23"
+          },
+          "document_title": "Order Fixing December 13, 2026 as the Day on Which Division 12 of Part 5 of the Fall Economic Statement Implementation Act, 2023 Comes into Force"
         },
         {
           "title": "Order Fixing June 3, 2027 as the Day on Which Certain Provisions of An Act to amend certain Acts and to make certain consequential amendments (firearms) Come into Force · An Act to amend certain Acts and to make certain consequential amendments (firearms)",
@@ -601,25 +676,38 @@
           "registration": "SI/2026-76",
           "printed_orders": {
             "2026-1169": "2026-11-30"
-          }
+          },
+          "document_title": "Order Fixing June 3, 2027 as the Day on Which Certain Provisions of An Act to amend certain Acts and to make certain consequential amendments (firearms) Come into Force"
         },
         {
           "title": "Order Fixing the Day on Which this Order Is Made as the Day on Which Section 41 of the Build Canada Homes Act Comes into Force · Build Canada Homes Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/si-tr74-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-74"
+          "registration": "SI/2026-74",
+          "printed_orders": {
+            "2026-1103": "2026-11-20"
+          },
+          "document_title": "Order Fixing the Day on Which this Order Is Made as the Day on Which Section 41 of the Build Canada Homes Act Comes into Force"
         },
         {
           "title": "Restraint Systems and Booster Seats for Motor Vehicles Regulations — Regulations Amending the · Canada Consumer Product Safety Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors243-eng.html",
           "kind": "Published instrument",
-          "registration": "SOR/2026-243"
+          "registration": "SOR/2026-243",
+          "printed_orders": {
+            "2026-1096": "2026-11-20"
+          },
+          "document_title": "Regulations Amending the Restraint Systems and Booster Seats for Motor Vehicles Regulations"
         },
         {
           "title": "Weights and Measures Act — Order Amending Schedule IV to the · Weights and Measures Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors244-eng.html",
           "kind": "Published instrument",
-          "registration": "SOR/2026-244"
+          "registration": "SOR/2026-244",
+          "printed_orders": {
+            "2026-1097": "2026-11-20"
+          },
+          "document_title": "Order Amending Schedule IV to the Weights and Measures Act"
         }
       ]
     },
@@ -648,19 +736,31 @@
           "title": "Department of Employment and Social Development to the Department of Canadian Heritage the Control and Supervision of the Federal Anti-Racism Secretariat — Order Transferring from the · Public Service Rearrangement and Transfer of Duties Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/si-tr69-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-69"
+          "registration": "SI/2026-69",
+          "printed_orders": {
+            "2026-1068": "2026-10-30"
+          },
+          "document_title": "Order Transferring from the Department of Employment and Social Development to the Department of Canadian Heritage the Control and Supervision of the Federal Anti-Racism Secretariat"
         },
         {
           "title": "Department of Public Works and Government Services to the Department of Housing, Infrastructure and Communities the Control and Supervision of the Alexandra Bridge Project Business Unit — Order Transferring from the · Public Service Rearrangement and Transfer of Duties Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/si-tr68-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-68"
+          "registration": "SI/2026-68",
+          "printed_orders": {
+            "2026-1067": "2026-10-30"
+          },
+          "document_title": "Order Transferring from the Department of Public Works and Government Services to the Department of Housing, Infrastructure and Communities the Control and Supervision of the Alexandra Bridge Project Business Unit"
         },
         {
           "title": "Department of Public Works and Government Services to the Department of Housing, Infrastructure and Communities the Control and Supervision of the Eastern Bridge Project Business Unit — Order Transferring from the · Public Service Rearrangement and Transfer of Duties Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/si-tr67-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-67"
+          "registration": "SI/2026-67",
+          "printed_orders": {
+            "2026-1066": "2026-10-30"
+          },
+          "document_title": "Order Transferring from the Department of Public Works and Government Services to the Department of Housing, Infrastructure and Communities the Control and Supervision of the Eastern Bridge Project Business Unit"
         },
         {
           "title": "Foreign Interference and Security Information Act — Order Amending Schedule 1 to the · Foreign Interference and Security of Information Act",
@@ -669,7 +769,8 @@
           "registration": "SOR/2026-229",
           "printed_orders": {
             "2026-1056": "2026-10-30"
-          }
+          },
+          "document_title": "Order Amending Schedule 1 to the Foreign Interference and Security Information Act"
         },
         {
           "title": "Indian Bands Council Elections Order (Nazko First Nation) — Order Amending the · Indian Act",
@@ -681,43 +782,71 @@
           "title": "Minister of Infrastructure and Communities as the Appropriate Minister for The Federal Bridge Corporation Limited for the Purposes of the Financial Administration Act — Order Designating the · Financial Administration Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/si-tr63-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-63"
+          "registration": "SI/2026-63",
+          "printed_orders": {
+            "2026-1062": "2026-10-30"
+          },
+          "document_title": "Order Designating the Minister of Infrastructure and Communities as the Appropriate Minister for The Federal Bridge Corporation Limited for the Purposes of the Financial Administration Act"
         },
         {
           "title": "Minister of State (Sport) as the Minister for the Purposes of the Physical Activity and Sport Act — Order Designating the · Physical Activity and Sport Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/si-tr71-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-71"
+          "registration": "SI/2026-71",
+          "printed_orders": {
+            "2026-1076": "2026-11-05"
+          },
+          "document_title": "Order Designating the Minister of State (Sport) as the Minister for the Purposes of the Physical Activity and Sport Act"
         },
         {
           "title": "Minister of State (Sport) to Assist the Minister of Health — Order Assigning the · Ministries and Ministers of State Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/si-tr72-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-72"
+          "registration": "SI/2026-72",
+          "printed_orders": {
+            "2026-1077": "2026-11-05"
+          },
+          "document_title": "Order Assigning the Minister of State (Sport) to Assist the Minister of Health"
         },
         {
           "title": "Minister of Transport to the Minister of Infrastructure and Communities the Powers, Duties and Functions Under An Act respecting the Buffalo and Fort Erie Public Bridge Company — Order Transferring from the · Public Service Rearrangement and Transfer of Duties Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/si-tr64-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-64"
+          "registration": "SI/2026-64",
+          "printed_orders": {
+            "2026-1063": "2026-10-30"
+          },
+          "document_title": "Order Transferring from the Minister of Transport to the Minister of Infrastructure and Communities the Powers, Duties and Functions Under An Act respecting the Buffalo and Fort Erie Public Bridge Company"
         },
         {
           "title": "Minister of Transport to the Minister of Infrastructure and Communities the Powers, Duties and Functions Under Certain Agreements Relating to the Victoria Bridge — Order Transferring from the · Public Service Rearrangement and Transfer of Duties Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/si-tr66-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-66"
+          "registration": "SI/2026-66",
+          "printed_orders": {
+            "2026-1065": "2026-10-30"
+          },
+          "document_title": "Order Transferring from the Minister of Transport to the Minister of Infrastructure and Communities the Powers, Duties and Functions Under Certain Agreements Relating to the Victoria Bridge"
         },
         {
           "title": "Minister of Transport to the Minister of Infrastructure and Communities the Powers, Duties and Functions Under the Northumberland Strait Crossing Act — Order Transferring from the · Public Service Rearrangement and Transfer of Duties Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/si-tr65-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-65"
+          "registration": "SI/2026-65",
+          "printed_orders": {
+            "2026-1064": "2026-10-30"
+          },
+          "document_title": "Order Transferring from the Minister of Transport to the Minister of Infrastructure and Communities the Powers, Duties and Functions Under the Northumberland Strait Crossing Act"
         },
         {
           "title": "Order Fixing the Day After the Day on Which this Order Is Made as the Day on Which Division 5 of Part 3 of the Spring Economic Update 2026 Implementation Act Comes into Force · Spring Economic Update 2026 Implementation Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/si-tr62-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-62"
+          "registration": "SI/2026-62",
+          "printed_orders": {
+            "2026-1055": "2026-10-30"
+          },
+          "document_title": "Order Fixing the Day After the Day on Which this Order Is Made as the Day on Which Division 5 of Part 3 of the Spring Economic Update 2026 Implementation Act Comes into Force"
         },
         {
           "title": "Port Authorities Operations Regulations (Miscellaneous Program) — Regulations Amending the · Canada Marine Act",
@@ -726,13 +855,18 @@
           "registration": "SOR/2026-230",
           "printed_orders": {
             "2026-1057": "2026-10-30"
-          }
+          },
+          "document_title": "Regulations Amending the Port Authorities Operations Regulations (Miscellaneous Program)"
         },
         {
           "title": "Remission Order to Remit Debts in Respect of Canada Pension Plan Disability Benefits Reassessment Delays · Financial Administration Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/si-tr70-eng.html",
           "kind": "Published instrument",
-          "registration": "SI/2026-70"
+          "registration": "SI/2026-70",
+          "printed_orders": {
+            "2026-1074": "2026-11-05"
+          },
+          "document_title": "Remission Order to Remit Debts in Respect of Canada Pension Plan Disability Benefits Reassessment Delays"
         },
         {
           "title": "Special Economic Measures (Iran) Regulations — Regulations Amending the · Special Economic Measures Act",
@@ -741,7 +875,8 @@
           "registration": "SOR/2026-234",
           "printed_orders": {
             "2026-1072": "2026-11-05"
-          }
+          },
+          "document_title": "Regulations Amending the Special Economic Measures (Iran) Regulations"
         },
         {
           "title": "Special Economic Measures (Russia) Regulations — Regulations Amending the · Special Economic Measures Act",
@@ -750,7 +885,8 @@
           "registration": "SOR/2026-233",
           "printed_orders": {
             "2026-1071": "2026-11-05"
-          }
+          },
+          "document_title": "Regulations Amending the Special Economic Measures (Russia) Regulations"
         },
         {
           "title": "United States Surtax Remission Order (2025) — Order Amending the · Customs Tariff",
@@ -759,7 +895,8 @@
           "registration": "SOR/2026-235",
           "printed_orders": {
             "2026-1073": "2026-11-05"
-          }
+          },
+          "document_title": "Order Amending the United States Surtax Remission Order (2025)"
         }
       ]
     },
@@ -779,7 +916,8 @@
           "registration": "SI/2026-60",
           "printed_orders": {
             "2026-1016": "2026-10-23"
-          }
+          },
+          "document_title": "Order Acknowledging Receipt of the Assessment Done Under Subsection 23(1) of the Species at Risk Act (Striped Bass)"
         },
         {
           "title": "Canadian Chicken Licensing Regulations — Regulations Amending the · Farm Products Agencies Act",
@@ -806,7 +944,8 @@
           "registration": "SOR/2026-225",
           "printed_orders": {
             "2026-1012": "2026-10-23"
-          }
+          },
+          "document_title": "Order Authorizing the Issue, Specifying the Characteristics and Determining the Design of Two Circulation Coins (New Composition)"
         },
         {
           "title": "Citizenship Regulations (Administrative Penalties and Consequences) — Regulations Amending the · Citizenship Act",
@@ -815,7 +954,8 @@
           "registration": "SOR/2026-221",
           "printed_orders": {
             "2026-1008": "2026-10-23"
-          }
+          },
+          "document_title": "Regulations Amending the Citizenship Regulations (Administrative Penalties and Consequences)"
         },
         {
           "title": "Domestic Substances List — Order 2026-66-12-01 Amending the · Canadian Environmental Protection Act, 1999",
@@ -854,7 +994,8 @@
           "registration": "SOR/2026-220",
           "printed_orders": {
             "2026-1007": "2026-10-23"
-          }
+          },
+          "document_title": "Regulations Amending the Immigration and Refugee Protection Regulations (Administrative Penalties and Consequences)"
         },
         {
           "title": "Immigration and Refugee Protection Regulations (Asylum System Reform) — Regulations Amending the · Immigration and Refugee Protection Act",
@@ -863,13 +1004,18 @@
           "registration": "SOR/2026-218",
           "printed_orders": {
             "2026-1005": "2026-10-23"
-          }
+          },
+          "document_title": "Regulations Amending the Immigration and Refugee Protection Regulations (Asylum System Reform)"
         },
         {
           "title": "Immigration and Refugee Protection Regulations (Rural Community Immigration) — Regulations Amending the · Immigration and Refugee Protection Act",
           "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors217-eng.html",
           "kind": "Published instrument",
-          "registration": "SOR/2026-217"
+          "registration": "SOR/2026-217",
+          "printed_orders": {
+            "2026-1001": "2026-10-22"
+          },
+          "document_title": "Regulations Amending the Immigration and Refugee Protection Regulations (Rural Community Immigration)"
         },
         {
           "title": "Income Tax Regulations (Federal Crown Corporations) — Regulations Amending the · Income Tax Act",
@@ -878,7 +1024,8 @@
           "registration": "SOR/2026-228",
           "printed_orders": {
             "2026-1015": "2026-10-23"
-          }
+          },
+          "document_title": "Regulations Amending the Income Tax Regulations (Federal Crown Corporations)"
         },
         {
           "title": "Order Fixing November 3, 2026 as the Day on Which Certain Provisions of the Strengthening Canada’s Immigration System and Borders Act Come into Force · Strengthening Canada’s Immigration System and Borders Act",
@@ -887,7 +1034,8 @@
           "registration": "SI/2026-59",
           "printed_orders": {
             "2026-1004": "2026-10-23"
-          }
+          },
+          "document_title": "Order Fixing November 3, 2026 as the Day on Which Certain Provisions of the Strengthening Canada’s Immigration System and Borders Act Come into Force"
         },
         {
           "title": "Pensions and Allowances Annual Adjustment Regulations · Pension Act",
@@ -896,7 +1044,8 @@
           "registration": "SOR/2026-226",
           "printed_orders": {
             "2026-1013": "2026-10-23"
-          }
+          },
+          "document_title": "Pensions and Allowances Annual Adjustment Regulations"
         },
         {
           "title": "Refugee Protection Division Rules — Rules Amending the · Immigration and Refugee Protection Act",
@@ -905,7 +1054,8 @@
           "registration": "SOR/2026-219",
           "printed_orders": {
             "2026-1006": "2026-10-23"
-          }
+          },
+          "document_title": "Rules Amending the Refugee Protection Division Rules"
         },
         {
           "title": "Royal Canadian Mint Act, 2026 — Order Amending Part 2 of the Schedule to the · Royal Canadian Mint Act",
@@ -914,7 +1064,8 @@
           "registration": "SOR/2026-224",
           "printed_orders": {
             "2026-1011": "2026-10-23"
-          }
+          },
+          "document_title": "Order Amending Part 2 of the Schedule to the Royal Canadian Mint Act, 2026"
         },
         {
           "title": "Secondary Lead Smelter Release Regulations — Regulations Repealing the · Canadian Environmental Protection Act, 1999",
@@ -923,7 +1074,8 @@
           "registration": "SOR/2026-223",
           "printed_orders": {
             "2026-1010": "2026-10-23"
-          }
+          },
+          "document_title": "Regulations Repealing the Secondary Lead Smelter Release Regulations"
         },
         {
           "title": "Steel Derivative Goods Surtax Remission Order, No. 1 — Order Amending the · Customs Tariff",
@@ -932,7 +1084,8 @@
           "registration": "SOR/2026-227",
           "printed_orders": {
             "2026-1014": "2026-10-23"
-          }
+          },
+          "document_title": "Order Amending the Steel Derivative Goods Surtax Remission Order, No. 1"
         },
         {
           "title": "Toxic Substance to Part 2 of Schedule 1 to the Canadian Environmental Protection Act, 1999 — Order Adding a · Canadian Environmental Protection Act, 1999",
@@ -941,7 +1094,8 @@
           "registration": "SOR/2026-222",
           "printed_orders": {
             "2026-1009": "2026-10-23"
-          }
+          },
+          "document_title": "Order Adding a Toxic Substance to Part 2 of Schedule 1 to the Canadian Environmental Protection Act, 1999"
         },
         {
           "title": "Wildlife Species at Risk (Decision Not to Add the Striped Bass) Order — List of · Species at Risk Act",
@@ -950,7 +1104,8 @@
           "registration": "SI/2026-61",
           "printed_orders": {
             "2026-1017": "2026-10-23"
-          }
+          },
+          "document_title": "List of Wildlife Species at Risk (Decision Not to Add the Striped Bass) Order"
         }
       ]
     },

@@ -27,7 +27,7 @@ def captures_for_issues(stage, current, history, issues):
 
 
 def candidates(issues, captures):
-    """A Part II registration and issue date identify pages worth reading."""
+    """Find independent registration and publication evidence in PCO."""
     by_number = defaultdict(list)
     for capture in captures:
         for row in capture['records']:
@@ -41,6 +41,11 @@ def candidates(issues, captures):
             matches = by_number.get(item.get('registration'), [])
             if len(matches) == 1 and matches[0][1] == issue['date']:
                 yield item, matches[0][0]
+
+
+def title_key(text):
+    # Keep every word and numeral. Allow differences in case and punctuation.
+    return ' '.join(re.findall(r'\w+', text.casefold()))
 
 
 def match_orders(issues, captures):
@@ -61,9 +66,17 @@ def match_orders(issues, captures):
                 row, at = by_order[pc][0]
                 basis = 'P.C. number and date'
                 if item['kind'] == 'Published instrument':
-                    if registered.get(item['url']) != pc:
+                    if registered.get(item['url']) == pc:
+                        basis = 'P.C. number, ' + item['registration'] + ' and issue date'
+                    elif row.get('registration') in ('N/A', '', None) and item['url'] not in registered:
+                        if printed != row['date']:
+                            title = title_key(item.get('document_title', ''))
+                            if not title or title != title_key(row.get('title', '')):
+                                continue
+                            basis = 'P.C. number and full document title'
+                    else:
+                        # Never override a conflicting/partial registration with a title.
                         continue
-                    basis = 'P.C. number, ' + item['registration'] + ' and issue date'
                 elif printed != row['date']:
                     continue
                 delta = (date.fromisoformat(issue['date']) - date.fromisoformat(row['date'])).days

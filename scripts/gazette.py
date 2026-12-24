@@ -122,6 +122,11 @@ def enrich(item, fetch):
         orders = printed_orders(doc)
         if orders:
             item['printed_orders'] = orders
+            if item['kind'] == 'Published instrument':
+                heading = text(headings[0])
+                name, _, suffix = heading.rpartition(':')
+                if name and item.get('registration') and instrument(suffix) == item['registration']:
+                    item['document_title'] = name.strip()
 
 
 def snapshot(fetch, today):
@@ -145,23 +150,19 @@ def snapshot(fetch, today):
                 if issue['extra'] and not issue['url'].endswith('/index-eng.html'):
                     issue['contents'] = [dict(title=issue['title'],url=url,kind='Extra edition')
                                          for url in [issue['url'], *issue.get('additional_urls', [])]]
-            # Defer Part II instrument pages until a registration and date
-            # identify a candidate. Fetch each candidate only once.
-            items = [item for issue in selected for item in issue.get('contents', [])
-                     if item['kind'] != 'Published instrument']
+            # Some orders have no registration number in PCO. Check each
+            # listed instrument once for the printed P.C. line and title.
+            items = [item for issue in selected for item in issue.get('contents', [])]
             list(pool.map(partial(enrich,fetch=fetch),items))
         rows.extend(selected)
     return dict(checked=today.isoformat(), directory=DIRECTORY, issues=rows)
 
 
-def check_instruments(data, root, fetch):
+def check_instruments(data, root):
     current = json.loads((root/'data/current.json').read_text())
     history = json.loads((root/'data/history.json').read_text())
     captures = captures_for_issues(root, current, history, data['issues'])
-    pending = list(candidates(data['issues'], captures))
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        list(pool.map(partial(enrich, fetch=fetch), [item for item, _ in pending]))
-    for item, pc in pending:
+    for item, pc in candidates(data['issues'], captures):
         if pc not in item.get('printed_orders', {}):
             raise ValueError('Missing expected P.C. number in ' + item['url'])
 
@@ -175,7 +176,7 @@ def collect(path=ROOT/'data/gazette.json', fetch=read, today=None):
                 return max(i['date'] for i in edition['issues'] if i['part']==part)
             if newest(data) < newest(previous):
                 raise ValueError(f'Gazette Part {part} issue dates regressed')
-    check_instruments(data, path.parent.parent, fetch)
+    check_instruments(data, path.parent.parent)
     tmp = path.with_suffix('.tmp')
     tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     tmp.replace(path)
