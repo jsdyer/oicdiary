@@ -19,7 +19,7 @@ The official searchable database covers 1990 onward. Each capture covers orders 
 
 Search matches every word as a case-insensitive substring in indexed fields, including metadata and URLs. Topic shortcuts use the same matching and can include incidental mentions. Search excludes the full text of linked documents. The department codes and legal authority labels come from the source. One label can name several statutes. Approval alone cannot establish when an order took effect or whether authorized funds were paid.
 
-The collector opens the ordinary PCO search form before submitting each quarter and keeps the same session for every numbered page of that search. It checks the form, same-site page sequence and date range, and stops on empty results. Review a quarter that loses at least 20% of ten or more previously published orders before accepting a replacement. It does not use an undocumented private endpoint or bypass access controls.
+The collector opens the ordinary PCO search form before submitting each quarter and keeps the same session for every numbered page of that search. Each quarter reuses its HTTPS connection where possible. Connection and read timeouts get two retries. HTTP denials stop the capture. It checks the form, same-site page sequence and date range, and stops on empty results. Review a quarter that loses at least 20% of ten or more previously published orders before accepting a replacement. It does not use an undocumented private endpoint or bypass access controls.
 
 The weekly snapshot diary and RSS feed show additions, changed entries and absences from the selected source results. A newly observed order may have an earlier approval date. First capture establishes a baseline.
 

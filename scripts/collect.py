@@ -1,18 +1,45 @@
 from common import ROOT,save
-import source,json,argparse,datetime,concurrent.futures,http.cookiejar,time
-from urllib.request import build_opener,HTTPCookieProcessor
-from urllib.parse import urlencode, urlsplit, parse_qs
+import source,json,argparse,datetime,concurrent.futures,time,requests
+from urllib.parse import urlencode, urlsplit, parse_qs, urljoin
+
+def read_page(url, *, opener, data=None):
+ # Avoid one TCP/TLS handshake per results page. A full year has hundreds.
+ for attempt in range(3):
+  try:
+   with opener.request('GET' if data is None else 'POST',url,data=data,
+                       headers={'Content-Type':'application/x-www-form-urlencoded'} if data else {},
+                       timeout=(12,50),stream=True,allow_redirects=False) as response:
+    if data and response.status_code in (302,303):
+     target=urljoin(url,response.headers.get('Location',''))
+     if not target.startswith(source.PCO+'results.php?'):raise ValueError('Unexpected PCO search redirect')
+     response.close()
+     break
+    response.raise_for_status()
+    if response.status_code!=200:raise ValueError('Unexpected PCO response')
+    result=bytearray()
+    for chunk in response.iter_content(65536):
+     if len(result)+len(chunk)>12_000_000:raise ValueError('Oversize PCO page')
+     result.extend(chunk)
+    return bytes(result)
+  except (requests.Timeout,requests.ConnectionError,requests.exceptions.ChunkedEncodingError):
+   if attempt==2:raise
+   time.sleep(2**attempt)
+ return read_page(target,opener=opener)
 
 def period(start,end):
- opener=build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar()))
+ with requests.Session() as session:
+  session.headers.update({'User-Agent':source.UA})
+  return quarter_pages(start,end,session)
+
+def quarter_pages(start,end,opener):
  # Start the ordinary search session before submitting the filters. A cold
  # POST can hang, and paging without this session can lose the date filter.
  form=source.PCO+'index.php?lang=en'
- doc=source.tree(source.get(form,opener=opener))
+ doc=source.tree(read_page(form,opener=opener))
  if not doc.xpath('//form[.//input[@name="fromDate"] and .//input[@name="toDate"] and .//input[@name="searchList"]]'):
   raise ValueError('PCO search form unavailable')
  payload=urlencode({'pcNumber':'','fromDate':start,'toDate':end,'keywords':'','department':'','act':'','chapterNumber':'','chapterYear':'','billNumber':'','foa':'na','leaveBlank':'','searchList':'Search / List'}).encode()
- raw=source.get(form,opener=opener,data=payload)
+ raw=read_page(form,opener=opener,data=payload)
  rows,nexturl=source.parse_pco(raw)
  seen=set()
  if not rows:raise ValueError('No PCO records returned for '+start+' through '+end)
@@ -21,10 +48,11 @@ def period(start,end):
   if (not nexturl.startswith(source.PCO+'results.php?') or link.fragment or
       parse_qs(link.query).get('pageNum') != [str(len(seen)+2)] or nexturl in seen or len(seen)>500):
    raise ValueError('Invalid source pagination')
-  seen.add(nexturl);time.sleep(.3);part,nexturl=source.parse_pco(source.get(nexturl,opener=opener))
+  seen.add(nexturl);time.sleep(.3);part,nexturl=source.parse_pco(read_page(nexturl,opener=opener))
   if not part:raise ValueError('Unexpected empty results page')
   rows+=part
  if any(not start<=r['date']<=end for r in rows):raise ValueError('Source ignored date range')
+ print(f'Checked {start} through {end}, {len(seen)+1} pages and {len(rows)} orders',flush=True)
  return rows
 
 def verify_coverage(previous, rows, start, end):
