@@ -5,6 +5,58 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from gazette import contents, comment_deadline
 
 class GazetteTest(unittest.TestCase):
+    def test_direct_notices_are_indexed_once_and_keep_distinct_dates(self):
+        import gazette
+        from datetime import date
+        from unittest.mock import patch
+        from gazette_issues import DIRECTORY
+
+        host = 'https://gazette.gc.ca/rp-pr/'
+        urls = {p: f'{host}p{p}/2026/' for p in (1,2)}
+        one = '2026-12-12/html/'
+        two = '2026-12-02/html/'
+        pages = {DIRECTORY: ''.join(f'<a href="{u}index-eng.html">2026</a>' for u in urls.values())}
+        for part, name, prefix, files in [
+                (1, 'I', one, ['order-decret-eng.html', 'reg1-eng.html', 'reg1-eng.html']),
+                (2, 'II', two, ['si-tr76-eng.html', 'erratum-eng.html'])]:
+            links = ''.join(f'<a href="{prefix}{filename}">Item</a>' for filename in files)
+            pages[urls[part] + 'index-eng.html'] = (
+                '<table><tr><th>Date</th><th>Type</th><th>HTML</th></tr>'
+                f'<tr><td>{prefix[:10]}</td><td>Regular edition</td>'
+                f'<td>Part {name}, volume 160, number 24 {links}</td></tr></table>')
+        pages[urls[1]+one+'order-decret-eng.html'] = '<main><h1>Orders</h1><p>P.C. 2026-1162 November 25, 2026</p></main>'
+        pages[urls[1]+one+'reg1-eng.html'] = '<main><h1>Proposal</h1><input id="commentclosedateOrcs" value="2027-01-01"></main>'
+        pages[urls[2]+two+'si-tr76-eng.html'] = '<main><h1>Order title: SI/2026-76</h1><p>P.C. 2026-1169 November 30, 2026</p></main>'
+        pages[urls[2]+two+'erratum-eng.html'] = '<main><h1>Erratum</h1><p>P.C. 2026-1169 November 29, 2026</p></main>'
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            return pages[url]
+        with patch.multiple(gazette, ISSUE_LIMIT=1, INDEX_LIMIT=1):
+            first, second = gazette.snapshot(fetch, date(2026,12,13))['issues']
+        self.assertCountEqual(calls, pages.keys())
+        self.assertEqual(first['contents'][0]['printed_orders'], {'2026-1162':'2026-11-25'})
+        self.assertEqual(first['contents'][1]['comment_deadline'], '2027-01-01')
+        self.assertEqual(second['date'], '2026-12-02')
+        document, erratum = second['contents']
+        self.assertEqual(document['registration'], 'SI/2026-76')
+        self.assertEqual(document['document_title'], 'Order title')
+        self.assertEqual(document['printed_orders'], {'2026-1169':'2026-11-30'})
+        self.assertEqual(erratum['kind'], 'Erratum')
+        self.assertNotIn('printed_orders', erratum)
+
+    def test_mixed_index_and_direct_links_do_not_duplicate_notices(self):
+        from gazette import regular_contents, enrich
+        path = 'https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/'
+        issue = dict(part=2, url=path+'si-tr76-eng.html', additional_urls=[path+'index-eng.html'])
+        rows = regular_contents(issue, lambda _: '<main><a href="si-tr76-eng.html">Order</a></main>')
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['title'], 'Order')
+        with self.assertRaisesRegex(ValueError, 'Unrecognized Gazette notice'):
+            regular_contents(dict(part=2, url=path+'unknown-eng.html'), self.fail)
+        with self.assertRaisesRegex(ValueError, 'Missing Gazette document'):
+            enrich(dict(url=issue['url'], kind='Published instrument'), lambda _: '<main><h1>Not found</h1></main>')
+
     def test_section_labels_and_external_links(self):
         issue=dict(part=1,url='https://gazette.gc.ca/rp-pr/p1/2026/example/html/index-eng.html')
         markup='<main><a href="./reg1-eng.html">A proposal</a><a href="notice-avis-eng.html">Notices</a><a href="https://example.org/reg1-eng.html">Elsewhere</a></main>'

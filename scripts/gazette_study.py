@@ -59,6 +59,7 @@ def check(data, stage):
             or Counter(shift(r) for r in different) != {-28:1,-7:1,1:3,3:14}
             or {r['pc'] for r in batch} != {f'2026-{i}' for i in range(1165,1179)}
             or not all(shift(r)==3 for r in batch)
+            or Counter(r['issue'] for r in batch) != {'2026-12-02':2, '2026-12-16':12}
             or len({r['pco'] for r in rows})!=167
             or len({r['pco'] for r in different})!=6
             or sum(date.fromisoformat(r['pco']).weekday()==4 for r in rows)!=362

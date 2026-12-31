@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "directory": "https://gazette.gc.ca/rp-pr/publications-eng.html",
   "issues": [
     {
@@ -254,6 +254,239 @@
       "source": "https://gazette.gc.ca/rp-pr/p1/2026/index-eng.html",
       "extra": false,
       "pdf": "https://gazette.gc.ca/rp-pr/p1/2026/2026-10-31/pdf/g1-16044.pdf"
+    },
+    {
+      "part": 2,
+      "date": "2026-12-30",
+      "title": "Canada Gazette, Part II, volume 160, number 26 · 2026-12-30",
+      "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/index-eng.html",
+      "source": "https://gazette.gc.ca/rp-pr/p2/2026/index-eng.html",
+      "extra": false,
+      "pdf": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/pdf/g2-16026.pdf",
+      "contents": [
+        {
+          "title": "Canadian Aviation Regulations (Part II) — Regulations Amending the · Aeronautics Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors278-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-278",
+          "printed_orders": {
+            "2026-1257": "2026-12-11"
+          },
+          "document_title": "Regulations Amending the Canadian Aviation Regulations (Part II)"
+        },
+        {
+          "title": "Canadian Chicken Marketing Quota Regulations — Regulations Amending the · Farm Products Agencies Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors270-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-270"
+        },
+        {
+          "title": "Canadian Egg Marketing Agency Quota Regulations, 1986 — Regulations Amending the · Farm Products Agencies Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors288-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-288"
+        },
+        {
+          "title": "Canadian Egg Marketing Agency Quota Regulations, 1986 — Regulations Amending the · Farm Products Agencies Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors290-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-290"
+        },
+        {
+          "title": "Canadian Egg Marketing Levies Order — Order Amending the · Farm Products Agencies Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors289-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-289"
+        },
+        {
+          "title": "Canadian Forces Superannuation Regulations (Miscellaneous Program) — Regulations Amending the · Canadian Forces Superannuation Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors286-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-286",
+          "printed_orders": {
+            "2026-1291": "2026-12-18"
+          },
+          "document_title": "Regulations Amending the Canadian Forces Superannuation Regulations (Miscellaneous Program)"
+        },
+        {
+          "title": "Double-Loop Binding Wire Anti-Dumping Duties Remission Order, 2026 · Customs Tariff",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors285-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-285",
+          "printed_orders": {
+            "2026-1290": "2026-12-18"
+          },
+          "document_title": "Double-Loop Binding Wire Anti-Dumping Duties Remission Order, 2026"
+        },
+        {
+          "title": "Electricity and Gas Inspection Regulations and the Weights and Measures Regulations — Regulations Amending the · Electricity and Gas Inspection Act · Weights and Measures Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors277-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-277",
+          "printed_orders": {
+            "2026-1256": "2026-12-11"
+          },
+          "document_title": "Regulations Amending the Electricity and Gas Inspection Regulations and the Weights and Measures Regulations"
+        },
+        {
+          "title": "Fee Paid or Payable for the Acquisition of Permanent Resident Status (Certain Foreign Nationals) Remission Order, No. 2 · Financial Administration Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/si-tr87-eng.html",
+          "kind": "Published instrument",
+          "registration": "SI/2026-87",
+          "printed_orders": {
+            "2026-1286": "2026-12-18"
+          },
+          "document_title": "Fee Paid or Payable for the Acquisition of Permanent Resident Status (Certain Foreign Nationals) Remission Order, No. 2"
+        },
+        {
+          "title": "First Nations Elections Act (Michipicoten) — Order Amending the Schedule to the · First Nations Elections Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors280-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-280"
+        },
+        {
+          "title": "Freshouse Food Manufacturing Remission Order · Financial Administration Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/si-tr86-eng.html",
+          "kind": "Published instrument",
+          "registration": "SI/2026-86",
+          "printed_orders": {
+            "2026-1258": "2026-12-11"
+          },
+          "document_title": "Freshouse Food Manufacturing Remission Order"
+        },
+        {
+          "title": "Greenhouse Gas Pollution Pricing Act — Order Amending Schedule 4 to the · Greenhouse Gas Pollution Pricing Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors275-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-275",
+          "printed_orders": {
+            "2026-1252": "2026-12-11"
+          },
+          "document_title": "Order Amending Schedule 4 to the Greenhouse Gas Pollution Pricing Act"
+        },
+        {
+          "title": "Import Control List (2026-5) — Order Amending the · Export and Import Permits Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors272-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-272",
+          "printed_orders": {
+            "2026-1249": "2026-12-11"
+          },
+          "document_title": "Order Amending the Import Control List (2026-5)"
+        },
+        {
+          "title": "Indian Bands Council Elections Order (Michipicoten) — Order Amending the · Indian Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors279-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-279"
+        },
+        {
+          "title": "Military Police Professional Code of Conduct (Miscellaneous Program) — Regulations Amending the · National Defence Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors287-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-287",
+          "printed_orders": {
+            "2026-1292": "2026-12-18"
+          },
+          "document_title": "Regulations Amending the Military Police Professional Code of Conduct (Miscellaneous Program)"
+        },
+        {
+          "title": "Order Fixing the Day on Which Section 46 of the Strengthening Military Justice in the Defence of Canada Act Comes into Force · Strengthening Military Justice in the Defence of Canada Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/si-tr85-eng.html",
+          "kind": "Published instrument",
+          "registration": "SI/2026-85",
+          "printed_orders": {
+            "2026-1254": "2026-12-11"
+          },
+          "document_title": "Order Fixing the Day on Which Section 46 of the Strengthening Military Justice in the Defence of Canada Act Comes into Force"
+        },
+        {
+          "title": "Output-Based Pricing System Regulations — Regulations Amending the · Greenhouse Gas Pollution Pricing Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors274-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-274",
+          "printed_orders": {
+            "2026-1251": "2026-12-11"
+          },
+          "document_title": "Regulations Amending the Output-Based Pricing System Regulations"
+        },
+        {
+          "title": "Passenger Automobile and Light Truck Greenhouse Gas Emission Regulations — Regulations Amending the · Canadian Environmental Protection Act, 1999",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors273-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-273",
+          "printed_orders": {
+            "2026-1250": "2026-12-11"
+          },
+          "document_title": "Regulations Amending the Passenger Automobile and Light Truck Greenhouse Gas Emission Regulations"
+        },
+        {
+          "title": "Reserve Force Pension Plan Regulations (Miscellaneous Program) — Regulations Amending the · Canadian Forces Superannuation Act · Financial Administration Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors282-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-282"
+        },
+        {
+          "title": "Single-use Plastics Prohibition Regulations — Regulations Amending the · Canadian Environmental Protection Act, 1999",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors276-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-276",
+          "printed_orders": {
+            "2026-1253": "2026-12-11"
+          },
+          "document_title": "Regulations Amending the Single-use Plastics Prohibition Regulations"
+        },
+        {
+          "title": "Special Economic Measures (Iran) Regulations — Regulations Amending the · Special Economic Measures Act",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors269-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-269",
+          "printed_orders": {
+            "2026-1227": "2026-12-08"
+          },
+          "document_title": "Regulations Amending the Special Economic Measures (Iran) Regulations"
+        },
+        {
+          "title": "Steel Goods and Aluminum Goods Surtax Order — Order Amending the · Customs Tariff",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors281-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-281",
+          "printed_orders": {
+            "2026-1269": "2026-12-17"
+          },
+          "document_title": "Order Amending the Steel Goods and Aluminum Goods Surtax Order"
+        },
+        {
+          "title": "Surtax on the Importation of Certain Steel Goods — Order Amending the Order Imposing a · Customs Tariff",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors271-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-271",
+          "printed_orders": {
+            "2026-1248": "2026-12-11"
+          },
+          "document_title": "Order Amending the Order Imposing a Surtax on the Importation of Certain Steel Goods"
+        },
+        {
+          "title": "Surtax Remission Order (2024), No. 3 — Order Amending the China · Customs Tariff",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors284-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-284",
+          "printed_orders": {
+            "2026-1289": "2026-12-18"
+          },
+          "document_title": "Order Amending the China Surtax Remission Order (2024), No. 3"
+        },
+        {
+          "title": "Toxic Substance to Part 2 of Schedule 1 to the Canadian Environmental Protection Act, 1999 — Order Adding a · Canadian Environmental Protection Act, 1999",
+          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-30/html/sor-dors283-eng.html",
+          "kind": "Published instrument",
+          "registration": "SOR/2026-283",
+          "printed_orders": {
+            "2026-1285": "2026-12-18"
+          },
+          "document_title": "Order Adding a Toxic Substance to Part 2 of Schedule 1 to the Canadian Environmental Protection Act, 1999"
+        }
+      ]
     },
     {
       "part": 2,
@@ -893,207 +1126,7 @@
       "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/index-eng.html",
       "source": "https://gazette.gc.ca/rp-pr/p2/2026/index-eng.html",
       "extra": false,
-      "pdf": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/pdf/g2-16022.pdf",
-      "contents": [
-        {
-          "title": "Assessment Done Under Subsection 23(1) of the Species at Risk Act (Striped Bass) — Order Acknowledging Receipt of the · Species at Risk Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/si-tr60-eng.html",
-          "kind": "Published instrument",
-          "registration": "SI/2026-60",
-          "printed_orders": {
-            "2026-1016": "2026-10-23"
-          },
-          "document_title": "Order Acknowledging Receipt of the Assessment Done Under Subsection 23(1) of the Species at Risk Act (Striped Bass)"
-        },
-        {
-          "title": "Canadian Chicken Licensing Regulations — Regulations Amending the · Farm Products Agencies Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors215-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-215"
-        },
-        {
-          "title": "Canadian Chicken Marketing Levies Order — Order Amending the · Farm Products Agencies Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors216-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-216"
-        },
-        {
-          "title": "Canadian Chicken Marketing Quota Regulations — Regulations Amending the · Farm Products Agencies Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors214-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-214"
-        },
-        {
-          "title": "Issue, Specifying the Characteristics and Determining the Design of Two Circulation Coins (New Composition) — Order Authorizing the · Royal Canadian Mint Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors225-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-225",
-          "printed_orders": {
-            "2026-1012": "2026-10-23"
-          },
-          "document_title": "Order Authorizing the Issue, Specifying the Characteristics and Determining the Design of Two Circulation Coins (New Composition)"
-        },
-        {
-          "title": "Citizenship Regulations (Administrative Penalties and Consequences) — Regulations Amending the · Citizenship Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors221-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-221",
-          "printed_orders": {
-            "2026-1008": "2026-10-23"
-          },
-          "document_title": "Regulations Amending the Citizenship Regulations (Administrative Penalties and Consequences)"
-        },
-        {
-          "title": "Domestic Substances List — Order 2026-66-12-01 Amending the · Canadian Environmental Protection Act, 1999",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors211-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-211"
-        },
-        {
-          "title": "Domestic Substances List — Order 2026-87-12-01 Amending the · Canadian Environmental Protection Act, 1999",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors210-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-210"
-        },
-        {
-          "title": "Domestic Substances List — Order 2026-87-13-01 Amending the · Canadian Environmental Protection Act, 1999",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors213-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-213"
-        },
-        {
-          "title": "Domestic Substances List — Order 2026-112-12-01 Amending the · Canadian Environmental Protection Act, 1999",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors209-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-209"
-        },
-        {
-          "title": "First Nations Fiscal Management Act — Order Amending the Schedule to the · First Nations Fiscal Management Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors212-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-212"
-        },
-        {
-          "title": "Immigration and Refugee Protection Regulations (Administrative Penalties and Consequences) — Regulations Amending the · Immigration and Refugee Protection Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors220-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-220",
-          "printed_orders": {
-            "2026-1007": "2026-10-23"
-          },
-          "document_title": "Regulations Amending the Immigration and Refugee Protection Regulations (Administrative Penalties and Consequences)"
-        },
-        {
-          "title": "Immigration and Refugee Protection Regulations (Asylum System Reform) — Regulations Amending the · Immigration and Refugee Protection Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors218-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-218",
-          "printed_orders": {
-            "2026-1005": "2026-10-23"
-          },
-          "document_title": "Regulations Amending the Immigration and Refugee Protection Regulations (Asylum System Reform)"
-        },
-        {
-          "title": "Immigration and Refugee Protection Regulations (Rural Community Immigration) — Regulations Amending the · Immigration and Refugee Protection Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors217-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-217",
-          "printed_orders": {
-            "2026-1001": "2026-10-22"
-          },
-          "document_title": "Regulations Amending the Immigration and Refugee Protection Regulations (Rural Community Immigration)"
-        },
-        {
-          "title": "Income Tax Regulations (Federal Crown Corporations) — Regulations Amending the · Income Tax Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors228-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-228",
-          "printed_orders": {
-            "2026-1015": "2026-10-23"
-          },
-          "document_title": "Regulations Amending the Income Tax Regulations (Federal Crown Corporations)"
-        },
-        {
-          "title": "Order Fixing November 3, 2026 as the Day on Which Certain Provisions of the Strengthening Canada’s Immigration System and Borders Act Come into Force · Strengthening Canada’s Immigration System and Borders Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/si-tr59-eng.html",
-          "kind": "Published instrument",
-          "registration": "SI/2026-59",
-          "printed_orders": {
-            "2026-1004": "2026-10-23"
-          },
-          "document_title": "Order Fixing November 3, 2026 as the Day on Which Certain Provisions of the Strengthening Canada’s Immigration System and Borders Act Come into Force"
-        },
-        {
-          "title": "Pensions and Allowances Annual Adjustment Regulations · Pension Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors226-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-226",
-          "printed_orders": {
-            "2026-1013": "2026-10-23"
-          },
-          "document_title": "Pensions and Allowances Annual Adjustment Regulations"
-        },
-        {
-          "title": "Refugee Protection Division Rules — Rules Amending the · Immigration and Refugee Protection Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors219-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-219",
-          "printed_orders": {
-            "2026-1006": "2026-10-23"
-          },
-          "document_title": "Rules Amending the Refugee Protection Division Rules"
-        },
-        {
-          "title": "Royal Canadian Mint Act, 2026 — Order Amending Part 2 of the Schedule to the · Royal Canadian Mint Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors224-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-224",
-          "printed_orders": {
-            "2026-1011": "2026-10-23"
-          },
-          "document_title": "Order Amending Part 2 of the Schedule to the Royal Canadian Mint Act, 2026"
-        },
-        {
-          "title": "Secondary Lead Smelter Release Regulations — Regulations Repealing the · Canadian Environmental Protection Act, 1999",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors223-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-223",
-          "printed_orders": {
-            "2026-1010": "2026-10-23"
-          },
-          "document_title": "Regulations Repealing the Secondary Lead Smelter Release Regulations"
-        },
-        {
-          "title": "Steel Derivative Goods Surtax Remission Order, No. 1 — Order Amending the · Customs Tariff",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors227-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-227",
-          "printed_orders": {
-            "2026-1014": "2026-10-23"
-          },
-          "document_title": "Order Amending the Steel Derivative Goods Surtax Remission Order, No. 1"
-        },
-        {
-          "title": "Toxic Substance to Part 2 of Schedule 1 to the Canadian Environmental Protection Act, 1999 — Order Adding a · Canadian Environmental Protection Act, 1999",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/sor-dors222-eng.html",
-          "kind": "Published instrument",
-          "registration": "SOR/2026-222",
-          "printed_orders": {
-            "2026-1009": "2026-10-23"
-          },
-          "document_title": "Order Adding a Toxic Substance to Part 2 of Schedule 1 to the Canadian Environmental Protection Act, 1999"
-        },
-        {
-          "title": "Wildlife Species at Risk (Decision Not to Add the Striped Bass) Order — List of · Species at Risk Act",
-          "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/html/si-tr61-eng.html",
-          "kind": "Published instrument",
-          "registration": "SI/2026-61",
-          "printed_orders": {
-            "2026-1017": "2026-10-23"
-          },
-          "document_title": "List of Wildlife Species at Risk (Decision Not to Add the Striped Bass) Order"
-        }
-      ]
+      "pdf": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-04/pdf/g2-16022.pdf"
     },
     {
       "part": 2,
@@ -1148,15 +1181,6 @@
       "source": "https://gazette.gc.ca/rp-pr/p2/2026/index-eng.html",
       "extra": false,
       "pdf": "https://gazette.gc.ca/rp-pr/p2/2026/2026-08-12/pdf/g2-16016.pdf"
-    },
-    {
-      "part": 2,
-      "date": "2026-07-29",
-      "title": "Canada Gazette, Part II, volume 160, number 15 · 2026-07-29",
-      "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-07-29/html/index-eng.html",
-      "source": "https://gazette.gc.ca/rp-pr/p2/2026/index-eng.html",
-      "extra": false,
-      "pdf": "https://gazette.gc.ca/rp-pr/p2/2026/2026-07-29/pdf/g2-16015.pdf"
     }
   ]
 }

@@ -52,8 +52,12 @@ def render_gazette(stage, current, history):
         count = sum(len(grouped[item['url']]) for item in contents)
         badge = f'<span>{count} linked order{"s" if count != 1 else ""}</span>' if count else ''
         items = ''.join(entry(item, grouped[item['url']]) for item in contents)
-        listing = f'<ul>{items}</ul>' if items else '<p>Open the official issue for its full contents.</p>'
-        links = [anchor(issue['url'], 'Official issue')]
+        listing = f'<ul>{items}</ul>' if items else '<p>Follow the official links for details.</p>'
+        urls = [issue['url'], *issue.get('additional_urls', [])]
+        index_url = next((url for url in urls if url.endswith('/index-eng.html')), None)
+        links = ([anchor(index_url, 'Official issue')] if index_url else
+                 [anchor(url, 'Official document' if len(urls)==1 else f'Official document {n}')
+                  for n, url in enumerate(urls, 1)])
         if issue.get('pdf'):
             links.append(anchor(issue['pdf'], 'PDF'))
         links.append(anchor(issue['source'], 'Annual index'))
@@ -71,7 +75,7 @@ def render_gazette(stage, current, history):
     <p>Part I carries notices and proposals. Part II publishes regulations and other statutory instruments. The Diary checks printed P.C. numbers and approval dates against Privy Council Office records. For regular Part II instruments, we check the printed P.C. number against the order record and verify the SOR or SI registration and issue date when listed. If PCO lists no registration, we require the same P.C. number and either the same date or the same full document title.</p>
     <p>Follow a P.C. link to the capture used for that match. We skip ambiguous matches. An order can appear outside this selection. We count calendar days from approval to the issue date only when the dates beside the P.C. number agree. The date a page first appeared online and the date a measure took effect can both differ from the issue date.</p></section>
     <h3>Why show two dates?</h3>
-    <p>For P.C. 2026-1169 the <a href="https://orders-in-council.canada.ca/attachment.php?attach=49380&amp;lang=en&amp;pc-number=2026-1169">Privy Council Office (PCO) record</a> gives November 27. The <a href="https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/si-tr76-eng.html">Canada Gazette, Part II, vol. 160, no. 24</a> prints November 30 beside the P.C. number. Registration and the issue are both dated December 2, 2026. The records alone don’t explain the difference.</p>
+    <p>For P.C. 2026-1169 the <a href="https://orders-in-council.canada.ca/attachment.php?attach=49380&amp;lang=en&amp;pc-number=2026-1169">Privy Council Office (PCO) record</a> gives November 27. The <a href="https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/si-tr76-eng.html">Canada Gazette, Part II, vol. 160, no. 24</a> prints November 30 beside the P.C. number. The Gazette lists December 2, 2026 for both registration (SI/2026-76) and publication. The records do not explain the difference. We show both dates and leave the time from approval to publication blank.</p>
     <section id="corrections"><h2>How to trace a correction</h2>
     <p>For P.C. 2017-1131, follow the registration number <strong>SOR/2017-182</strong> across two issues of the Canada Gazette.</p>
     <ol><li><a href="https://gazette.gc.ca/rp-pr/p2/2017/2017-09-07-x1/html/sor-dors182-eng.html">Part II, vol. 151, extra no. 1 · September 7, 2017</a><br>The order was approved August 31 and the regulations were registered September 1.</li>

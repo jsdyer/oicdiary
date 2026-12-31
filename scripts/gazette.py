@@ -43,6 +43,14 @@ def text(node):
     return ' '.join(' '.join(node.itertext()).split())
 
 
+def notice_kind(part, filename):
+    if filename.startswith('errat'):
+        return 'Erratum'
+    if part == 2:
+        return 'Published instrument'
+    return 'Proposed regulation' if re.fullmatch(r'reg[0-9]+-eng\.html', filename) else 'Notice or issue section'
+
+
 def contents(issue, markup):
     """Use printed identifiers in each entry, never guess a document URL."""
     rows, seen = [], set()
@@ -59,13 +67,7 @@ def contents(issue, markup):
         title = text(link)
         if not title:
             continue
-        if filename.startswith('errat'):
-            kind = 'Erratum'
-        elif issue['part'] == 2:
-            kind = 'Published instrument'
-        else:
-            kind = 'Proposed regulation' if re.fullmatch(r'reg\d+-eng\.html',filename) else 'Notice or issue section'
-        item = dict(title=title, url=url, kind=kind)
+        item = dict(title=title, url=url, kind=notice_kind(issue['part'], filename))
         entries = link.xpath('ancestor::li[1]')
         if entries and issue['part'] == 2:
             registration = instrument(text(entries[0]))
@@ -75,6 +77,26 @@ def contents(issue, markup):
         rows.append(item)
     if not rows:
         raise ValueError('No recognizable contents in '+issue['url'])
+    return rows
+
+
+def regular_contents(issue, fetch):
+    """Use the actual links in the annual table, including individual notices."""
+    # discover() already checked the official host, edition and date of each link.
+    urls = [issue['url'], *issue.get('additional_urls', [])]
+    index = next((url for url in urls if url.endswith('/index-eng.html')), None)
+    rows = contents(dict(issue, url=index), fetch(index)) if index else []
+    seen = {row['url'] for row in rows}
+    for url in urls:
+        if url == index or url in seen:
+            continue
+        filename = url.rsplit('/', 1)[1]
+        if not DOCUMENT.fullmatch(filename):
+            raise ValueError('Unrecognized Gazette notice ' + url)
+        # No issue title or registration is inferred for a direct link.
+        # enrich() reads the document heading and its printed identifiers once.
+        rows.append(dict(url=url, kind=notice_kind(issue['part'], filename)))
+        seen.add(url)
     return rows
 
 
@@ -107,25 +129,32 @@ def printed_orders(doc):
 
 
 def enrich(item, fetch):
-    if item['kind'] == 'Proposed regulation':
-        deadline = comment_deadline(fetch(item['url']))
+    kind = item['kind']
+    direct = 'title' not in item or kind == 'Extra edition'
+    check_order = item['url'].endswith('/order-decret-eng.html') or kind in {'Extra edition', 'Published instrument'}
+    if not direct and not check_order and kind != 'Proposed regulation':
+        return
+    markup = fetch(item['url'])
+    if direct or check_order:
+        doc = document(markup)
+        headings = doc.xpath('//main//h1')
+        heading = text(headings[0]) if headings else ''
+        if not heading or 'not found' in heading.lower():
+            raise ValueError('Missing Gazette document '+item['url'])
+        if direct:
+            item['title'] = heading
+            registration = instrument(heading)
+            if registration and kind in {'Published instrument', 'Extra edition'}:
+                item['registration'] = registration
+    if kind == 'Proposed regulation':
+        deadline = comment_deadline(markup)
         if deadline:
             item['comment_deadline'] = deadline
-    elif item['url'].endswith('/order-decret-eng.html') or item['kind'] in {'Extra edition', 'Published instrument'}:
-        doc = document(fetch(item['url']))
-        headings = doc.xpath('//main//h1')
-        if not headings or 'not found' in text(headings[0]).lower():
-            raise ValueError('Missing Gazette document '+item['url'])
-        if item['kind'] == 'Extra edition':
-            item['title'] = text(headings[0])
-            registration = instrument(item['title'])
-            if registration:
-                item['registration'] = registration
+    elif check_order:
         orders = printed_orders(doc)
         if orders:
             item['printed_orders'] = orders
-            if item['kind'] == 'Published instrument':
-                heading = text(headings[0])
+            if kind == 'Published instrument':
                 name, _, suffix = heading.rpartition(':')
                 if name and item.get('registration') and instrument(suffix) == item['registration']:
                     item['document_title'] = name.strip()
@@ -138,7 +167,7 @@ def snapshot(fetch, today):
         selected = discover(part, directory, fetch, today, ISSUE_LIMIT)
         if len(selected) < ISSUE_LIMIT:
             raise ValueError('Incomplete annual Gazette listings')
-        regular = [i for i in selected if not i['extra'] and ', number ' in i['title'] and i['url'].endswith('/index-eng.html')][:INDEX_LIMIT]
+        regular = [i for i in selected if not i['extra'] and ', number ' in i['title']][:INDEX_LIMIT]
         if len(regular) < INDEX_LIMIT:
             raise ValueError('Not enough regular issues to index')
         # A retired index can keep returning HTTP 200 with old issues.
@@ -146,8 +175,8 @@ def snapshot(fetch, today):
         if age > {1: 21, 2: 35}[part]:
             raise ValueError(f'Gazette Part {part} regular index is {age} days old')
         with ThreadPoolExecutor(max_workers=2) as pool:
-            for issue, body in zip(regular, pool.map(fetch,[i['url'] for i in regular])):
-                issue['contents'] = contents(issue,body)
+            for issue, rows_for_issue in zip(regular, pool.map(partial(regular_contents, fetch=fetch), regular)):
+                issue['contents'] = rows_for_issue
             for issue in selected:
                 if issue['extra'] and not issue['url'].endswith('/index-eng.html'):
                     issue['contents'] = [dict(title=issue['title'],url=url,kind='Extra edition')
